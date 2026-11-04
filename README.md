@@ -1,4 +1,4 @@
-# Localization System for Unity
+# Localization System
 
 A production-ready, data-driven localization architecture for Unity engineered with **SOLID principles**, supporting **47 languages**, event-driven UI text and font bindings (`LocalizedText`, `LocalizationTextFontController`, `LanguageDropdown`), $O(1)$ parametric lookups (`LocalizationManager.Get`), RFC 4180 multiline CSV/Excel parsing, multi-tier fallback resolution, persistent language preferences, and full support for **TextMesh Pro** (`TextMeshProUGUI`, `TMP_Text`, `TMP_Dropdown`) and legacy Unity UI.
 
@@ -15,7 +15,7 @@ flowchart TD
         SO["LanguageSettings<br/>(ScriptableObject Font Maps)"]
     end
 
-    subgraph Core Runtime
+    subgraph Core System
         LM["LocalizationManager<br/>(Singleton / Facade)"]
         Cache["Dictionary&lt;string, LocalizationEntry&gt;<br/>(In-Memory O(1) Cache)"]
     end
@@ -279,12 +279,12 @@ private void HandleLanguageChanged()
 ## UI Binding in the Inspector
 
 ### Automatic Text Binding (`LocalizedText`)
-1. Attach [`LocalizedText`](Packages/Localization/Runtime/LocalizedText.cs) beside any `TMPro.TextMeshProUGUI`, `TMPro.TMP_Text`, or `UnityEngine.UI.Text` component.
+1. Attach [`LocalizedText`](Packages/Localization/Scripts/LocalizedText.cs) beside any `TMPro.TextMeshProUGUI`, `TMPro.TMP_Text`, or `UnityEngine.UI.Text` component.
 2. Enter the **Localization ID** in the Inspector (e.g., `title`, `welcome`, `sample.count`).
 3. (Optional) Provide format arguments in `Format Args` if the string uses templates like `{0}`.
 4. The component auto-binds on awake/start, handles language switch events, and safely unbinds when disabled.
 
-To alter the ID dynamically at runtime from code:
+To alter the ID dynamically from code:
 ```csharp
 localizedText.SetLocalizationID("dialogue.ending_speech");
 // or with arguments:
@@ -292,7 +292,7 @@ localizedText.SetLocalizationID("sample.count", 42);
 ```
 
 ### Autonomous Dropdown (`LanguageDropdown`)
-1. Attach [`LanguageDropdown`](Packages/Localization/Runtime/LanguageDropdown.cs) to any GameObject with a `TMPro.TMP_Dropdown` or `UnityEngine.UI.Dropdown`.
+1. Attach [`LanguageDropdown`](Packages/Localization/Scripts/LanguageDropdown.cs) to any GameObject with a `TMPro.TMP_Dropdown` or `UnityEngine.UI.Dropdown`.
 2. The component automatically populates all 47 available languages with their native display names, selects the current language, and switches the system language when changed by the user.
 
 ### Typographic Font Swapping (`LocalizationTextFontController`)
@@ -300,7 +300,7 @@ Different writing systems (CJK, Arabic, Cyrillic) often require distinct typogra
 1. Create a `LanguageSettings` asset via **Assets > Create > Scriptable Objects > LanguageSettings**.
 2. Specify the target **Language**, **Default Font**, and font replacement mappings in the asset.
 3. Assign the asset to `LocalizationManager`'s **Language Settings** list.
-4. Add [`LocalizationTextFontController`](Packages/Localization/Runtime/LocalizationTextFontController.cs) beside `TextMeshProUGUI` components.
+4. Add [`LocalizationTextFontController`](Packages/Localization/Scripts/LocalizationTextFontController.cs) beside `TextMeshProUGUI` components.
 
 ---
 
@@ -321,24 +321,14 @@ The project includes a ready-to-run demo scene: [`Assets/Scenes/LocalizationDemo
   - **`Sample Count`**: Bound directly via `LocalizedText` with ID `sample.count` and format parameter `7`.
   - **`Language Dropdown`**: Driven autonomously by `LanguageDropdown` (populating all 47 languages and reacting to user selections).
 
-### Clean Demo Screenshots
-
-English:
-
-![Unity localization demo in English](Docs/Images/demo-english.jpg)
-
-Portuguese:
-
-![Unity localization demo in Portuguese](Docs/Images/demo-portuguese.jpg)
-
 ---
 
 ## Package Installation
 
 ### Option 1: UnityPackage Download (.unitypackage)
 The recommended, one-click installation for any Unity project:
-1. Download [**`Localization.unitypackage`**](Localization.unitypackage).
-2. In Unity, select **Assets > Import Package > Custom Package...** (or double-click `Localization.unitypackage`).
+1. Download [**`LocalizationSystem.unitypackage`**](LocalizationSystem.unitypackage).
+2. In Unity, select **Assets > Import Package > Custom Package...** (or double-click `LocalizationSystem.unitypackage`).
 3. Ensure all files under `Assets/Localization` are selected and click **Import**.
 4. Open `Assets/Localization/Scenes/LocalizationDemo.unity` to immediately run the demo scene.
 

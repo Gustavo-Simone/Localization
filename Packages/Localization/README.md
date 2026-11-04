@@ -1,4 +1,4 @@
-# Localization System for Unity (Package)
+# Localization System (Package)
 
 A production-ready, data-driven localization architecture for Unity engineered with **SOLID principles**, supporting **47 languages**, event-driven UI text and font bindings (`LocalizedText`, `LocalizationTextFontController`, `LanguageDropdown`), $O(1)$ parametric lookups (`LocalizationManager.Get`), RFC 4180 multiline CSV/Excel parsing, multi-tier fallback resolution, persistent language preferences, and full support for **TextMesh Pro** (`TextMeshProUGUI`, `TMP_Text`, `TMP_Dropdown`) and legacy Unity UI.
 
@@ -15,7 +15,7 @@ flowchart TD
         SO["LanguageSettings<br/>(ScriptableObject Font Maps)"]
     end
 
-    subgraph Core Runtime
+    subgraph Core System
         LM["LocalizationManager<br/>(Singleton / Facade)"]
         Cache["Dictionary&lt;string, LocalizationEntry&gt;<br/>(In-Memory O(1) Cache)"]
     end

@@ -7,4 +7,5 @@
 *.sln
 *.slnx
 *.unitypackage
+!LocalizationSystem.unitypackage
 !Localization.unitypackage
