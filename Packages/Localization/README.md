@@ -24,7 +24,7 @@ The package identifier is `com.localization`, its display name is `Localization`
 
 ### Optional Git installation
 
-Once the repository is available on GitHub, use **+ > Install package from git URL** in Package Manager with:
+Use **+ > Install package from git URL** in Package Manager with:
 
 ```text
 https://github.com/Gustavo-Simone/Localization.git?path=/Packages/Localization#main
@@ -128,7 +128,7 @@ The sample CSV is `LocalizationDemo.csv` alongside the sample scene. Its UI keys
 
 The sample uses `StandaloneInputModule`. Set **Active Input Handling** to **Input Manager (Old)** or **Both** in the consuming project. Its CSV contains newly authored generic translations for demonstration; review translations and provide suitable fonts before production use. No IIS game art, fonts, prefabs, scenes, or translation content is included.
 
-The repository README includes [English and Portuguese demo screenshots](https://github.com/Gustavo-Simone/Localization/blob/main/README.md#demo-screenshots); the link requires repository access once published.
+The repository README includes [English and Portuguese demo screenshots](https://github.com/Gustavo-Simone/Localization/blob/main/README.md#demo-screenshots); the link requires repository access.
 
 ## Source and standalone changes
 

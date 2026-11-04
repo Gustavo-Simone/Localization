@@ -53,7 +53,7 @@ See the [package README](Packages/Localization/README.md) for CSV authoring, ini
 
 ### Optional: install through Git
 
-Once this repository is available on GitHub, choose **+ > Install package from git URL** in Package Manager and enter:
+Choose **+ > Install package from git URL** in Package Manager and enter:
 
 ```text
 https://github.com/Gustavo-Simone/Localization.git?path=/Packages/Localization#main
