@@ -2,7 +2,7 @@
   "name": "com.localization",
   "version": "1.1.0",
   "displayName": "Localization",
-  "description": "IIS-derived CSV localization with 47 languages, global text lookup, font mapping, and a placeholder UI demo for Unity 6.",
+  "description": "CSV localization system with 47 languages, ID-based UI text binding, global formatted text lookup, font mapping, and a pre-built demo scene for Unity 6.",
   "unity": "6000.6",
   "dependencies": {
     "com.unity.ugui": "2.6.0"
@@ -13,9 +13,8 @@
   "samples": [
     {
       "displayName": "Localization Test Scene",
-      "description": "Placeholder UI demonstrating global localized text.",
+      "description": "Pre-built UI scene demonstrating localized text components, ID lookups, and language selection.",
       "path": "Samples~/Localization Test Scene"
     }
   ]
 }
-

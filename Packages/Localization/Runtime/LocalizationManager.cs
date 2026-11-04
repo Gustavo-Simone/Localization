@@ -15,6 +15,10 @@ public class LocalizationManager : MonoBehaviour
             if (_instance == null)
             {
                 _instance = FindAnyObjectByType<LocalizationManager>();
+                if (_instance != null && !IsInitialized && _instance.initializeOnAwake && _instance.localizationCSV != null)
+                {
+                    _instance.Initialize();
+                }
             }
             return _instance;
         }
@@ -81,6 +85,7 @@ public class LocalizationManager : MonoBehaviour
     }
 
     [Header("Settings")]
+    [SerializeField] private bool initializeOnAwake = true;
     [SerializeField] private GameLanguage defaultLanguage = GameLanguage.EN;
     [SerializeField] private bool autoDetectLanguage = true;
     [SerializeField] private bool saveLanguagePreference = true;
@@ -105,6 +110,8 @@ public class LocalizationManager : MonoBehaviour
     // Event for when language changes
     public Action OnLanguageChanged;
     public static bool IsInitialized = false;
+    public TextAsset LocalizationCSV => localizationCSV;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
@@ -121,7 +128,10 @@ public class LocalizationManager : MonoBehaviour
         }
         _instance = this;
         DontDestroyOnLoad(gameObject);
-        // Initialization remains explicit, as in the IIS startup flow.
+        if (!IsInitialized && initializeOnAwake && localizationCSV != null)
+        {
+            Initialize();
+        }
     }
 
     private void OnDestroy()
@@ -216,6 +226,7 @@ public class LocalizationManager : MonoBehaviour
     {
         currentLanguageSettings = languageSettings?.Find(x => x != null && x.Language == currentLanguage);
     }
+
     private void LoadLanguagePreference()
     {
         if (saveLanguagePreference && PlayerPrefs.HasKey("GameLanguage"))
@@ -239,11 +250,13 @@ public class LocalizationManager : MonoBehaviour
             SetCorrectLanguage(defaultLanguage);
         }
     }
+
     private void SetCorrectLanguage(GameLanguage language)
     {
-        // Some IIS languages have no Unity SystemLanguage value. Keep direct selections intact.
+        // Some supported languages have no Unity SystemLanguage value. Keep direct selections intact.
         currentLanguage = Enum.IsDefined(typeof(GameLanguage), language) ? language : GameLanguage.EN;
     }
+
     private SystemLanguage ConvertGameToSystemLanguage(GameLanguage language)
     {
         SystemLanguage systemLang = SystemLanguage.English;
@@ -251,81 +264,44 @@ public class LocalizationManager : MonoBehaviour
         {
             case GameLanguage.AF: systemLang = SystemLanguage.Afrikaans; break;
             case GameLanguage.AR: systemLang = SystemLanguage.Arabic; break;
-            //case GameLanguage.AZ: systemLang = SystemLanguage.Azebarjani; break;
-
-            //case GameLanguage.BN: systemLang = SystemLanguage.Bengali; break;
-            //case GameLanguage.BS: systemLang = SystemLanguage.Bosnian; break;
             case GameLanguage.BE: systemLang = SystemLanguage.Belarusian; break;
             case GameLanguage.BG: systemLang = SystemLanguage.Bulgarian; break;
-
             case GameLanguage.CA: systemLang = SystemLanguage.Catalan; break;
             case GameLanguage.CS: systemLang = SystemLanguage.Czech; break;
-
             case GameLanguage.DA: systemLang = SystemLanguage.Danish; break;
             case GameLanguage.DE: systemLang = SystemLanguage.German; break;
-
-            //case GameLanguage.EL: systemLang = SystemLanguage.Greek; break;
             case GameLanguage.EN: systemLang = SystemLanguage.English; break;
             case GameLanguage.ES: systemLang = SystemLanguage.Spanish; break;
             case GameLanguage.ET: systemLang = SystemLanguage.Estonian; break;
-
-            //case GameLanguage.FA: systemLang = SystemLanguage.Persian; break; // Persian missing in Unity's SystemLanguage
             case GameLanguage.FI: systemLang = SystemLanguage.Finnish; break;
             case GameLanguage.FR: systemLang = SystemLanguage.French; break;
-
             case GameLanguage.HI: systemLang = SystemLanguage.Hindi; break;
             case GameLanguage.HU: systemLang = SystemLanguage.Hungarian; break;
-
             case GameLanguage.ID: systemLang = SystemLanguage.Indonesian; break;
-            //case GameLanguage.IS: systemLang = SystemLanguage.Icelandic; break;
             case GameLanguage.IT: systemLang = SystemLanguage.Italian; break;
             case GameLanguage.IW: systemLang = SystemLanguage.Hebrew; break;
-
-            case GameLanguage.JA: systemLang = SystemLanguage.Japanese; break; // TODO: fix font for Japanese
-
-            case GameLanguage.KO: systemLang = SystemLanguage.Korean; break; // TODO: fix font for Korean
-            //case GameLanguage.KK: systemLang = SystemLanguage.Kazakh; break;
-
+            case GameLanguage.JA: systemLang = SystemLanguage.Japanese; break;
+            case GameLanguage.KO: systemLang = SystemLanguage.Korean; break;
             case GameLanguage.LT: systemLang = SystemLanguage.Lithuanian; break;
-            //case GameLanguage.LV: systemLang = SystemLanguage.Latvian; break;
-
-            //case GameLanguage.MS: systemLang = SystemLanguage.Malay; break;
-            //case GameLanguage.MN: systemLang = SystemLanguage.Mongolian; break;
-            //case GameLanguage.MK: systemLang = SystemLanguage.Macedonian; break;
-            //case GameLanguage.MR: systemLang = SystemLanguage.Marachi; break;
-
             case GameLanguage.NL: systemLang = SystemLanguage.Dutch; break;
-            //case GameLanguage.NO: systemLang = SystemLanguage.Norwegian; break;
-
             case GameLanguage.PL: systemLang = SystemLanguage.Polish; break;
             case GameLanguage.PT: systemLang = SystemLanguage.Portuguese; break;
-
             case GameLanguage.RO: systemLang = SystemLanguage.Romanian; break;
-            case GameLanguage.RU: systemLang = SystemLanguage.Russian; break; // TODO: fix font size for Russian
-
-            //case GameLanguage.SQ: systemLang = SystemLanguage.Albanian; break;
+            case GameLanguage.RU: systemLang = SystemLanguage.Russian; break;
             case GameLanguage.SK: systemLang = SystemLanguage.Slovak; break;
             case GameLanguage.SL: systemLang = SystemLanguage.Slovenian; break;
             case GameLanguage.SV: systemLang = SystemLanguage.Swedish; break;
             case GameLanguage.SR: systemLang = SystemLanguage.SerboCroatian; break;
-
             case GameLanguage.TH: systemLang = SystemLanguage.Thai; break;
             case GameLanguage.TR: systemLang = SystemLanguage.Turkish; break;
-            //case GameLanguage.TL: systemLang = SystemLanguage.English; break;
-
             case GameLanguage.UK: systemLang = SystemLanguage.Ukrainian; break;
-            //case GameLanguage.UR: systemLang = SystemLanguage.English; break;
-            //case GameLanguage.UZ: systemLang = SystemLanguage.Uzbeck; break;
-
             case GameLanguage.VI: systemLang = SystemLanguage.Vietnamese; break;
-
-            //case GameLanguage.ZU: systemLang = SystemLanguage.Zulu; break;
             case GameLanguage.ZH: systemLang = SystemLanguage.Chinese; break;
-
             default: systemLang = SystemLanguage.English; break;
         }
         return systemLang;
     }
+
     private GameLanguage ConvertSystemToGameLanguage(SystemLanguage language)
     {
         var currentLanguage = GameLanguage.EN;
@@ -333,69 +309,48 @@ public class LocalizationManager : MonoBehaviour
         {
             case SystemLanguage.Afrikaans: currentLanguage = GameLanguage.AF; break;
             case SystemLanguage.Arabic: currentLanguage = GameLanguage.AR; break;
-
             case SystemLanguage.Belarusian: currentLanguage = GameLanguage.BE; break;
             case SystemLanguage.Bulgarian: currentLanguage = GameLanguage.BG; break;
-
             case SystemLanguage.Catalan: currentLanguage = GameLanguage.CA; break;
             case SystemLanguage.Chinese:
             case SystemLanguage.ChineseSimplified:
-            case SystemLanguage.ChineseTraditional: currentLanguage = GameLanguage.ZH; break; // fonte
-
+            case SystemLanguage.ChineseTraditional: currentLanguage = GameLanguage.ZH; break;
             case SystemLanguage.Czech: currentLanguage = GameLanguage.CS; break;
-
             case SystemLanguage.Danish: currentLanguage = GameLanguage.DA; break;
             case SystemLanguage.Dutch: currentLanguage = GameLanguage.NL; break;
-
             case SystemLanguage.English: currentLanguage = GameLanguage.EN; break;
             case SystemLanguage.Estonian: currentLanguage = GameLanguage.ET; break;
-
             case SystemLanguage.Finnish: currentLanguage = GameLanguage.FI; break;
             case SystemLanguage.French: currentLanguage = GameLanguage.FR; break;
-
             case SystemLanguage.German: currentLanguage = GameLanguage.DE; break;
-            //case SystemLanguage.Greek: currentLanguage = GameLanguage.EL; break;
-
             case SystemLanguage.Hungarian: currentLanguage = GameLanguage.HU; break;
-
-            //case SystemLanguage.Icelandic: currentLanguage = GameLanguage.IS; break;
             case SystemLanguage.Indonesian: currentLanguage = GameLanguage.ID; break;
             case SystemLanguage.Italian: currentLanguage = GameLanguage.IT; break;
             case SystemLanguage.Hebrew: currentLanguage = GameLanguage.IW; break;
             case SystemLanguage.Hindi: currentLanguage = GameLanguage.HI; break;
-
-            case SystemLanguage.Japanese: currentLanguage = GameLanguage.JA; break; // TODO: fix font for Japanese
-            case SystemLanguage.Korean: currentLanguage = GameLanguage.KO; break;  // Todo: fix font for Korean
-
-            //case SystemLanguage.Latvian: currentLanguage = GameLanguage.LV; break;
+            case SystemLanguage.Japanese: currentLanguage = GameLanguage.JA; break;
+            case SystemLanguage.Korean: currentLanguage = GameLanguage.KO; break;
             case SystemLanguage.Lithuanian: currentLanguage = GameLanguage.LT; break;
-
-            //case SystemLanguage.Norwegian: currentLanguage = GameLanguage.NO; break;
-
             case SystemLanguage.Polish: currentLanguage = GameLanguage.PL; break;
             case SystemLanguage.Portuguese: currentLanguage = GameLanguage.PT; break;
-
             case SystemLanguage.Romanian: currentLanguage = GameLanguage.RO; break;
-            case SystemLanguage.Russian: currentLanguage = GameLanguage.RU; break; // TODO: fix font size for Russian
-
+            case SystemLanguage.Russian: currentLanguage = GameLanguage.RU; break;
             case SystemLanguage.Slovak: currentLanguage = GameLanguage.SK; break;
             case SystemLanguage.Slovenian: currentLanguage = GameLanguage.SL; break;
             case SystemLanguage.Spanish: currentLanguage = GameLanguage.ES; break;
             case SystemLanguage.Swedish: currentLanguage = GameLanguage.SV; break;
             case SystemLanguage.SerboCroatian: currentLanguage = GameLanguage.SR; break;
-
             case SystemLanguage.Thai: currentLanguage = GameLanguage.TH; break;
             case SystemLanguage.Turkish: currentLanguage = GameLanguage.TR; break;
-
             case SystemLanguage.Ukrainian: currentLanguage = GameLanguage.UK; break;
             case SystemLanguage.Vietnamese: currentLanguage = GameLanguage.VI; break;
-
             default:
                 currentLanguage = GameLanguage.EN;
                 break;
         }
         return currentLanguage;
     }
+
     private void LoadLocalizationData()
     {
         localizationData.Clear();
@@ -406,8 +361,7 @@ public class LocalizationManager : MonoBehaviour
         }
 
         // Parse the whole file into records, respecting quoted fields that span
-        // multiple lines (dialogue text often contains line breaks). A naive
-        // Split('\n') would break those rows apart and they'd be skipped below.
+        // multiple lines (dialogue text often contains line breaks).
         List<string[]> records = ParseCSV(localizationCSV.text);
         if (records.Count < 2)
         {
@@ -452,11 +406,9 @@ public class LocalizationManager : MonoBehaviour
                 {
                     string translation = columns[colIndex];
                     if (string.IsNullOrWhiteSpace(translation)) continue;
-                    // Remove Excel formula if present (for initial setup)
+                    // Remove spreadsheet formula if present
                     if (translation.Contains("GOOGLETRANSLATE"))
                     {
-                        // Extract the actual translation text after the formula
-                        // This depends on your Excel export format
                         entry.Translations[lang] = entry.Base; // Fallback to base
                     }
                     else
@@ -475,7 +427,6 @@ public class LocalizationManager : MonoBehaviour
             localizationData[entry.ID] = entry;
         }
 
-        //DebugAllEntries();
         Debug.Log($"Loaded {localizationData.Count} localization entries");
     }
 
@@ -489,12 +440,10 @@ public class LocalizationManager : MonoBehaviour
             Debug.Log($"  Category: {entry.Category}");
             Debug.Log($"  Base Text: {entry.Base}");
 
-            // Show some translations
             Debug.Log($"  Translations:");
             foreach (var lang in entry.Translations.Keys)
             {
                 string translation = entry.Translations[lang];
-                // Show first 50 chars to avoid huge logs
                 string preview = translation.Length > 50 ?
                     translation.Substring(0, 50) + "..." :
                     translation;
@@ -507,13 +456,11 @@ public class LocalizationManager : MonoBehaviour
 
         Debug.Log($"=== END DEBUG ===");
     }
+
     // Parses an entire CSV document into records, correctly handling quoted
-    // fields that contain commas and/or newlines. Unlike a per-line parser, a
-    // record only ends on a newline encountered OUTSIDE of quotes, so a
-    // multi-line dialogue cell stays in a single record.
+    // fields that contain commas and/or newlines.
     private List<string[]> ParseCSV(string text)
     {
-        // Normalize line endings so embedded newlines are consistent.
         text = text.Replace("\r\n", "\n").Replace("\r", "\n");
 
         List<string[]> records = new List<string[]>();
@@ -527,11 +474,10 @@ public class LocalizationManager : MonoBehaviour
 
             if (c == '"')
             {
-                // Two quotes in a row inside a quoted field = an escaped quote.
                 if (inQuotes && i + 1 < text.Length && text[i + 1] == '"')
                 {
                     currentField += '"';
-                    i++; // Skip the second quote
+                    i++;
                 }
                 else
                 {
@@ -548,7 +494,6 @@ public class LocalizationManager : MonoBehaviour
                 currentRecord.Add(currentField.Trim());
                 currentField = "";
 
-                // Skip blank lines (a single empty field).
                 if (!(currentRecord.Count == 1 && currentRecord[0].Length == 0))
                     records.Add(currentRecord.ToArray());
 
@@ -560,7 +505,6 @@ public class LocalizationManager : MonoBehaviour
             }
         }
 
-        // Flush any trailing field/record (file not ending in a newline).
         if (currentField.Length > 0 || currentRecord.Count > 0)
         {
             currentRecord.Add(currentField.Trim());
@@ -580,12 +524,17 @@ public class LocalizationManager : MonoBehaviour
     // Get localized text for a specific language without changing the active language.
     public string GetLocalizedText(string id, GameLanguage language, params object[] args)
     {
+        if (!IsInitialized && localizationCSV != null)
+        {
+            Initialize();
+        }
+
         if (string.IsNullOrEmpty(id) || !localizationData.TryGetValue(id, out LocalizationEntry entry))
         {
             return $"[{id}]";
         }
 
-        // Keep the IIS translation -> English -> base fallback chain. Format arguments
+        // Use the selected language -> English -> base text fallback chain. Format arguments
         // also apply to the fallback text, and blank CSV cells count as missing.
         if (!entry.Translations.TryGetValue(language, out string translation) ||
             string.IsNullOrWhiteSpace(translation))
@@ -610,6 +559,7 @@ public class LocalizationManager : MonoBehaviour
         }
         return translation;
     }
+
     // Change current language
     public void SetLanguage(GameLanguage newLanguage)
     {
@@ -623,16 +573,29 @@ public class LocalizationManager : MonoBehaviour
         OnLanguageChanged?.Invoke();
         Debug.Log($"Language changed to: {currentLanguage}");
     }
+
+    // Change current language by index (useful for UI Dropdowns)
+    public void SetLanguage(int languageIndex)
+    {
+        var languages = GetAvailableLanguages();
+        if (languageIndex >= 0 && languageIndex < languages.Count)
+        {
+            SetLanguage(languages[languageIndex]);
+        }
+    }
+
     // Get current language
     public GameLanguage GetCurrentLanguage()
     {
         return currentLanguage;
     }
+
     // Get all available languages
     public List<GameLanguage> GetAvailableLanguages()
     {
         return Enum.GetValues(typeof(GameLanguage)).Cast<GameLanguage>().ToList();
     }
+
     // Get display name for a language
     public string GetLanguageDisplayName(GameLanguage language)
     {
@@ -643,6 +606,7 @@ public class LocalizationManager : MonoBehaviour
         }
         return language.ToString();
     }
+
     // Check if a specific translation exists
     public bool HasTranslation(string id, GameLanguage language = GameLanguage.EN)
     {
@@ -654,6 +618,7 @@ public class LocalizationManager : MonoBehaviour
         return localizationData[id].Translations.ContainsKey(language) &&
                !string.IsNullOrEmpty(localizationData[id].Translations[language]);
     }
+
     // Get all entries in a category
     public List<LocalizationEntry> GetEntriesByCategory(string category)
     {
@@ -678,6 +643,7 @@ public class LocalizationManager : MonoBehaviour
         // Returning to an unmapped language restores the text's original font.
         if (nextFont != null) text.font = nextFont;
     }
+
     // Utility method for quick access (static shortcut)
     public static string Get(string id, params object[] args)
     {
