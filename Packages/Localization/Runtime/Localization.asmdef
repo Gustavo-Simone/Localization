@@ -1,0 +1,9 @@
+{
+  "name": "Localization",
+  "rootNamespace": "Localization",
+  "references": [
+    "Unity.TextMeshPro",
+    "UnityEngine.UI"
+  ],
+  "autoReferenced": true
+}

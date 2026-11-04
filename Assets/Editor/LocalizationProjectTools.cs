@@ -1,0 +1,163 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Localization.Samples;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using Language = LocalizationManager.GameLanguage;
+
+[InitializeOnLoad]
+public static class LocalizationProjectTools
+{
+    private const string DemoPath = "Assets/Scenes/LocalizationDemo.unity";
+    private const string CheckKey = "LocalizationProjectTools.Check";
+    private const string ResultPath = "Logs/localization-validation.txt";
+    private static int ticks;
+    private static bool failed;
+    private static double readyAt;
+
+    static LocalizationProjectTools()
+    {
+        if (SessionState.GetBool(CheckKey, false))
+        {
+            AttachChecks();
+        }
+    }
+
+    private static void AttachChecks()
+    {
+        Application.logMessageReceived -= ObserveLog;
+        Application.logMessageReceived += ObserveLog;
+        EditorApplication.playModeStateChanged -= OnPlayModeChanged;
+        EditorApplication.playModeStateChanged += OnPlayModeChanged;
+        EditorApplication.update -= CheckPlayMode;
+        EditorApplication.update += CheckPlayMode;
+    }
+
+    [MenuItem("Tools/Localization/Open Demo Scene")]
+    public static void OpenDemo()
+    {
+        EditorSceneManager.OpenScene(DemoPath);
+        EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(DemoPath, true) };
+        EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(DemoPath);
+        if (!Application.isBatchMode)
+            EditorApplication.ExecuteMenuItem("Window/General/Game");
+    }
+
+    // Called with -batchmode -executeMethod LocalizationProjectTools.Validate.
+    public static void Validate()
+    {
+        Directory.CreateDirectory("Logs");
+        File.WriteAllText(ResultPath, "Running Unity " + Application.unityVersion + Environment.NewLine);
+        OpenDemo();
+        if (UnityEngine.Object.FindAnyObjectByType<LocalizationDemo>() == null)
+            throw new InvalidOperationException("Demo scene is missing its script.");
+        EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
+        SessionState.SetBool(CheckKey, true);
+        SessionState.SetBool("LocalizationProjectTools.Failed", false);
+        failed = false;
+        ticks = 0;
+        AttachChecks();
+        // Let the editor finish delayed startup work, including Search indexing.
+        readyAt = EditorApplication.timeSinceStartup + 5;
+        EditorApplication.update += StartWhenReady;
+    }
+
+    private static void StartWhenReady()
+    {
+        if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.timeSinceStartup < readyAt) return;
+        EditorApplication.update -= StartWhenReady;
+        EditorApplication.EnterPlaymode();
+    }
+
+    private static void ObserveLog(string condition, string trace, LogType type)
+    {
+        if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+        {
+            failed = true;
+            SessionState.SetBool("LocalizationProjectTools.Failed", true);
+            File.AppendAllText(ResultPath, "ERROR: " + condition + Environment.NewLine);
+        }
+    }
+
+    private static void CheckPlayMode()
+    {
+        if (!EditorApplication.isPlaying || ++ticks < 10) return;
+        EditorApplication.update -= CheckPlayMode;
+        try
+        {
+            var demo = UnityEngine.Object.FindAnyObjectByType<LocalizationDemo>();
+            Require(demo != null && demo.LanguageDropdown != null, "Demo UI created.");
+            var dropdown = demo.LanguageDropdown;
+            var manager = demo.Manager;
+            Require(manager != null && LocalizationManager.IsInitialized, "Extracted IIS manager initialized.");
+            Require(dropdown.options.Count == 47 && dropdown.options.Count == manager.GetAvailableLanguages().Count, "All 47 IIS languages are listed.");
+            dropdown.Show();
+            Require(dropdown.transform.Find("Dropdown List") != null, "Dropdown opens with a valid template.");
+            dropdown.Hide();
+            var welcome = demo.GetComponentsInChildren<Text>().Single(label => label.name == "welcome");
+            foreach (var language in manager.GetAvailableLanguages())
+            {
+                int index = dropdown.options.FindIndex(option => option.text.EndsWith("(" + language + ")"));
+                Require(index >= 0, "Dropdown includes " + language + ".");
+                dropdown.value = index;
+                Require(manager.GetCurrentLanguage() == language, "Dropdown selects " + language + " directly.");
+                foreach (var entry in manager.GetEntriesByCategory("demo"))
+                    Require(manager.HasTranslation(entry.ID, language), "Sample translation exists: " + language + "/" + entry.ID + ".");
+                Require(welcome.text == manager.GetLocalizedText("welcome", language), "LocalizedText updated for " + language + ".");
+                Require(demo.GetComponentsInChildren<Text>().Any(label => label.name == "sample.count" &&
+                    label.text == manager.GetLocalizedText("sample.count", 7)), "Global formatted text updated for " + language + ".");
+            }
+            manager.SetLanguage(Language.PT);
+            Require(welcome.text == "Boas-vindas!", "Portuguese sample displayed.");
+            Require(dropdown.captionText.text.Contains("(PT)"), "Dropdown synchronizes with an external language change.");
+            var english = manager.GetLocalizedText("welcome", Language.EN);
+            Require(english == "Welcome!" && manager.GetCurrentLanguage() == Language.PT, "Explicit lookup leaves current language unchanged.");
+            var binding = welcome.GetComponent<LocalizedText>();
+            binding.enabled = false;
+            manager.SetLanguage(Language.EN);
+            Require(welcome.text == "Boas-vindas!", "Disabled binding unsubscribes.");
+            binding.enabled = true;
+            Require(welcome.text == "Welcome!", "Re-enabled binding refreshes.");
+            Require(LocalizationManager.Get("sample.count", 7) == "Example value: 7", "Static lookup formats arguments.");
+            Require(manager.GetEntriesByCategory("demo").Count == 6, "CSV categories retained.");
+            var quoted = manager.GetLocalizedText("csv.quoted");
+            Require(quoted.Contains(",") && quoted.Contains("\"") && quoted.Contains("\n"), "CSV parser retains commas, escaped quotes and embedded newlines.");
+            var fallbackCSV = new TextAsset("[HEADER],[ID],[BASE],[EN],[PT]\ndemo,fallback,Base {0},English {0},\ndemo,baseonly,Base {0},,\n");
+            manager.Initialize(fallbackCSV, Language.PT);
+            Require(manager.GetLocalizedText("fallback", 7) == "English 7", "Blank translation uses formatted English fallback.");
+            Require(manager.GetLocalizedText("baseonly", 7) == "Base 7", "Blank English uses formatted base fallback.");
+            Require(!manager.HasTranslation("welcome"), "Reinitialization clears previous entries.");
+            Require(manager.GetLocalizedText(null) == "[]", "Null key is safe.");
+            manager.Initialize(demo.DemoCSV, Language.EN);
+            UnityEngine.Object.Destroy(fallbackCSV);
+            Require(welcome.text == "Welcome!" && dropdown.captionText.text.Contains("(EN)"), "Reinitialization restores demo bindings.");
+            failed |= SessionState.GetBool("LocalizationProjectTools.Failed", false);
+            File.AppendAllText(ResultPath, failed ? "FAIL" : "PASS - extracted IIS runtime, all 47 dropdown languages, localized bindings, global formatting, CSV parser, fallbacks and lifecycle.");
+        }
+        catch (Exception ex)
+        {
+            failed = true;
+            File.AppendAllText(ResultPath, "FAIL: " + ex + Environment.NewLine);
+        }
+        SessionState.SetBool("LocalizationProjectTools.Failed", failed);
+        EditorApplication.ExitPlaymode();
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition) throw new InvalidOperationException(message);
+        File.AppendAllText(ResultPath, "OK: " + message + Environment.NewLine);
+    }
+
+    private static void OnPlayModeChanged(PlayModeStateChange state)
+    {
+        if (state != PlayModeStateChange.EnteredEditMode) return;
+        SessionState.SetBool(CheckKey, false);
+        EditorApplication.Exit(SessionState.GetBool("LocalizationProjectTools.Failed", false) ? 1 : 0);
+    }
+}
+

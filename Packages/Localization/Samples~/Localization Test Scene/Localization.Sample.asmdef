@@ -1,0 +1,6 @@
+{
+  "name": "Localization.Sample",
+  "rootNamespace": "Localization.Samples",
+  "references": ["Localization", "UnityEngine.UI"],
+  "autoReferenced": false
+}
