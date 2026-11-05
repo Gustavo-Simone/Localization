@@ -164,6 +164,7 @@ public class LocalizationManager : MonoBehaviour
         SetDeafultLanguageSettings();
         IsInitialized = localizationData.Count > 0;
         if (!IsInitialized) return;
+        Debug.Log($"[Localization] Initialized successfully. Loaded {localizationData.Count} keys across {GetAvailableLanguages().Count} languages. Active language: {currentLanguage} ({GetLanguageDisplayName(currentLanguage)}).");
         OnLanguageChanged?.Invoke();
         onEndInitialization?.Invoke();
     }
@@ -571,7 +572,7 @@ public class LocalizationManager : MonoBehaviour
             PlayerPrefs.Save();
         }
         OnLanguageChanged?.Invoke();
-        Debug.Log($"Language changed to: {currentLanguage}");
+        Debug.Log($"[Localization] Language changed to: {currentLanguage} ({GetLanguageDisplayName(currentLanguage)})");
     }
 
     // Change current language by index (useful for UI Dropdowns)

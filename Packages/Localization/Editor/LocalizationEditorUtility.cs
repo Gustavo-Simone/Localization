@@ -138,6 +138,7 @@ namespace Localization.Editor
                 return;
             }
 
+            Debug.Log($"[Localization Sync] Initiating Google Sheets CSV download from: {exportUrl}");
             var request = UnityWebRequest.Get(exportUrl);
             var op = request.SendWebRequest();
 
@@ -157,6 +158,7 @@ namespace Localization.Editor
                         {
                             msg = "HTTP 401/403 (Unauthorized). Ensure the Google Sheet is set to 'Anyone with the link can view' (File > Share > General access). No login required.";
                         }
+                        Debug.LogError($"[Localization Sync] Download failed (Code {code}): {msg}");
                         onComplete?.Invoke(false, msg);
                         return;
                     }
@@ -164,9 +166,12 @@ namespace Localization.Editor
                     string text = request.downloadHandler.text;
                     if (string.IsNullOrWhiteSpace(text) || !text.Contains(","))
                     {
+                        Debug.LogWarning("[Localization Sync] Downloaded data is empty or does not appear to be valid CSV.");
                         onComplete?.Invoke(false, "Downloaded data is empty or invalid CSV.");
                         return;
                     }
+
+                    Debug.Log($"[Localization Sync] Downloaded {text.Length} characters of CSV data. Saving to: {targetPath}");
 
                     string fullPath = Path.GetFullPath(targetPath);
                     string dir = Path.GetDirectoryName(fullPath);
@@ -183,6 +188,10 @@ namespace Localization.Editor
                     cachedPreviews.Clear();
                     lastCsvAsset = null;
 
+                    var records = ParseCsv(text);
+                    int keyCount = records.Count > 1 ? records.Count - 1 : 0;
+                    Debug.Log($"[Localization Sync] Successfully saved {targetPath}. Total entries indexed: {keyCount}.");
+
                     var manager = UnityEngine.Object.FindAnyObjectByType<LocalizationManager>();
                     if (manager != null)
                     {
@@ -190,6 +199,7 @@ namespace Localization.Editor
                         if (updatedAsset != null)
                         {
                             manager.Initialize(updatedAsset, manager.GetCurrentLanguage());
+                            Debug.Log($"[Localization Sync] Live LocalizationManager updated in scene.");
                         }
                     }
 
@@ -197,6 +207,7 @@ namespace Localization.Editor
                 }
                 catch (Exception ex)
                 {
+                    Debug.LogError($"[Localization Sync] Error while saving CSV: {ex.Message}");
                     onComplete?.Invoke(false, "Error saving synced CSV: " + ex.Message);
                 }
                 finally
