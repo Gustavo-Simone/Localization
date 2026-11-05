@@ -1,56 +1,57 @@
-[HEADER],[ID],[BASE],[EN],[PT],[ID],[KO],[TR],[BN],[AZ],[PL],[FR],[FA],[HI],[AR],[VI],[ZH],[IT],[TH],[DE],[ES],[RU],[JA],[AF],[SQ],[BS],[CA],[DA],[SK],[SL],[ET],[FI],[RO],[SV],[CS],[UZ],[ZU],[NL],[HU],[LT],[MS],[BE],[BG],[KK],[MK],[MN],[SR],[UK],[IW],[MR]
-demo,title,LOCALIZATION DEMO,LOCALIZATION DEMO,DEMONSTRAÇÃO DE LOCALIZAÇÃO,DEMO LOKALISASI,현지화 데모,YERELLEŞTİRME DEMOSU,স্থানীয়করণের নমুনা,LOKALLAŞDIRMA NÜMUNƏSİ,DEMONSTRACJA LOKALIZACJI,DÉMONSTRATION DE LOCALISATION,نمونهٔ بومی‌سازی,स्थानीयकरण का उदाहरण,عرض توضيحي للتعريب,BẢN MINH HỌA BẢN ĐỊA HÓA,本地化演示,DEMO DI LOCALIZZAZIONE,ตัวอย่างการแปลภาษา,LOKALISIERUNGSDEMO,DEMOSTRACIÓN DE LOCALIZACIÓN,ДЕМОНСТРАЦИЯ ЛОКАЛИЗАЦИИ,ローカライズのデモ,LOKALISERINGSDEMONSTRASIE,DEMONSTRIM I LOKALIZIMIT,DEMONSTRACIJA LOKALIZACIJE,DEMOSTRACIÓ DE LOCALITZACIÓ,LOKALISERINGSDEMO,UKÁŽKA LOKALIZÁCIE,PRIKAZ LOKALIZACIJE,LOKALISEERIMISE DEMO,LOKALISOINTIESITTELY,DEMONSTRAȚIE DE LOCALIZARE,LOKALISERINGSDEMO,UKÁZKA LOKALIZACE,MAHALLIYLASHTIRISH NAMUNASI,ISIBONELO SOKUHUMUSHA,LOKALISATIEDEMO,LOKALIZÁCIÓS BEMUTATÓ,LOKALIZAVIMO DEMONSTRACIJA,DEMO PENYETEMPATAN,ДЭМАНСТРАЦЫЯ ЛАКАЛІЗАЦЫІ,ДЕМОНСТРАЦИЯ НА ЛОКАЛИЗАЦИЯ,ЖЕРГІЛІКТЕНДІРУ ҮЛГІСІ,ДЕМОНСТРАЦИЈА НА ЛОКАЛИЗАЦИЈА,НУТАГШУУЛАЛТЫН ЖИШЭЭ,ДЕМОНСТРАЦИЈА ЛОКАЛИЗАЦИЈЕ,ДЕМОНСТРАЦІЯ ЛОКАЛІЗАЦІЇ,הדגמת התאמה לשפה,स्थानिकीकरणाचे उदाहरण
-demo,description,Global text with placeholder UI.,Global text with placeholder UI.,Texto global com interface provisória.,Teks global dengan antarmuka sementara.,임시 사용자 인터페이스를 사용하는 전역 텍스트입니다.,Geçici arayüzle genel metin.,অস্থায়ী ইন্টারফেসসহ সর্বজনীন পাঠ্য।,Müvəqqəti interfeys ilə ümumi mətn.,Tekst globalny z tymczasowym interfejsem.,Texte global avec une interface provisoire.,متن سراسری با رابط کاربری موقت.,अस्थायी इंटरफ़ेस के साथ वैश्विक पाठ।,نص عام مع واجهة مستخدم مؤقتة.,Văn bản chung với giao diện tạm thời.,使用占位界面的全局文本。,Testo globale con interfaccia provvisoria.,ข้อความส่วนกลางพร้อมส่วนติดต่อผู้ใช้ชั่วคราว,Globaler Text mit vorläufiger Benutzeroberfläche.,Texto global con una interfaz provisional.,Глобальный текст с временным интерфейсом.,仮のユーザーインターフェースを使った共通テキスト。,Globale teks met 'n tydelike koppelvlak.,Tekst global me ndërfaqe të përkohshme.,Globalni tekst s privremenim interfejsom.,Text global amb una interfície provisional.,Global tekst med en midlertidig brugerflade.,Globálny text s dočasným rozhraním.,Globalno besedilo z začasnim vmesnikom.,Üldine tekst ajutise kasutajaliidesega.,Yleinen teksti väliaikaisessa käyttöliittymässä.,Text global cu interfață provizorie.,Global text med ett tillfälligt gränssnitt.,Globální text s dočasným rozhraním.,Vaqtinchalik interfeys bilan umumiy matn.,Umbhalo ojwayelekile onesixhumi esibonakalayo sesikhashana.,Globale tekst met een tijdelijke interface.,Globális szöveg ideiglenes felhasználói felülettel.,Bendras tekstas su laikina sąsaja.,Teks global dengan antara muka sementara.,Глабальны тэкст з часовым інтэрфейсам.,Глобален текст с временен интерфейс.,Уақытша интерфейсі бар жалпы мәтін.,Глобален текст со привремен интерфејс.,Түр хэрэглэгчийн интерфэйстэй нийтлэг текст.,Глобални текст са привременим интерфејсом.,Глобальний текст із тимчасовим інтерфейсом.,טקסט כללי עם ממשק משתמש זמני.,तात्पुरत्या इंटरफेससह जागतिक मजकूर.
-demo,welcome,Welcome!,Welcome!,Boas-vindas!,Selamat datang!,환영합니다!,Hoş geldiniz!,স্বাগতম!,Xoş gəlmisiniz!,Witaj!,Bienvenue !,خوش آمدید!,स्वागत है!,مرحبًا بك!,Chào mừng!,欢迎！,Benvenuto!,ยินดีต้อนรับ!,Willkommen!,¡Bienvenido!,Добро пожаловать!,ようこそ！,Welkom!,Mirë se vini!,Dobro došli!,Benvingut!,Velkommen!,Vitajte!,Dobrodošli!,Tere tulemast!,Tervetuloa!,Bine ați venit!,Välkommen!,Vítejte!,Xush kelibsiz!,Siyakwamukela!,Welkom!,Üdvözöljük!,Sveiki atvykę!,Selamat datang!,Сардэчна запрашаем!,Добре дошли!,Қош келдіңіз!,Добредојдовте!,Тавтай морил!,Добро дошли!,Ласкаво просимо!,ברוכים הבאים!,स्वागत आहे!
-demo,current,Current language,Current language,Idioma atual,Bahasa saat ini,현재 언어,Geçerli dil,বর্তমান ভাষা,Cari dil,Bieżący język,Langue actuelle,زبان فعلی,वर्तमान भाषा,اللغة الحالية,Ngôn ngữ hiện tại,当前语言,Lingua attuale,ภาษาปัจจุบัน,Aktuelle Sprache,Idioma actual,Текущий язык,現在の言語,Huidige taal,Gjuha aktuale,Trenutni jezik,Idioma actual,Aktuelt sprog,Aktuálny jazyk,Trenutni jezik,Praegune keel,Nykyinen kieli,Limba curentă,Aktuellt språk,Aktuální jazyk,Joriy til,Ulimi lwamanje,Huidige taal,Jelenlegi nyelv,Dabartinė kalba,Bahasa semasa,Бягучая мова,Текущ език,Ағымдағы тіл,Тековен јазик,Одоогийн хэл,Тренутни језик,Поточна мова,השפה הנוכחית,सध्याची भाषा
-demo,choose,Choose a language,Choose a language,Escolha um idioma,Pilih bahasa,언어 선택,Bir dil seçin,একটি ভাষা বেছে নিন,Dil seçin,Wybierz język,Choisissez une langue,یک زبان انتخاب کنید,एक भाषा चुनें,اختر لغة,Chọn một ngôn ngữ,选择语言,Scegli una lingua,เลือกภาษา,Sprache auswählen,Elige un idioma,Выберите язык,言語を選択,Kies 'n taal,Zgjidhni një gjuhë,Odaberite jezik,Trieu un idioma,Vælg et sprog,Vyberte jazyk,Izberite jezik,Valige keel,Valitse kieli,Alegeți o limbă,Välj ett språk,Vyberte jazyk,Tilni tanlang,Khetha ulimi,Kies een taal,Válasszon nyelvet,Pasirinkite kalbą,Pilih bahasa,Выберыце мову,Изберете език,Тілді таңдаңыз,Изберете јазик,Хэл сонгох,Изаберите језик,Виберіть мову,בחרו שפה,एक भाषा निवडा
-demo,sample.count,Example value: {0},Example value: {0},Valor de exemplo: {0},Nilai contoh: {0},예시 값: {0},Örnek değer: {0},উদাহরণ মান: {0},Nümunə dəyər: {0},Przykładowa wartość: {0},Valeur d’exemple : {0},مقدار نمونه: {0},उदाहरण मान: {0},قيمة مثال: {0},Giá trị ví dụ: {0},示例值：{0},Valore di esempio: {0},ค่าตัวอย่าง: {0},Beispielwert: {0},Valor de ejemplo: {0},Пример значения: {0},値の例：{0},Voorbeeldwaarde: {0},Vlerë shembull: {0},Primjer vrijednosti: {0},Valor d’exemple: {0},Eksempelværdi: {0},Príklad hodnoty: {0},Primer vrednosti: {0},Näidisväärtus: {0},Esimerkkiarvo: {0},Valoare de exemplu: {0},Exempelvärde: {0},Příklad hodnoty: {0},Namuna qiymati: {0},Inani eliyisibonelo: {0},Voorbeeldwaarde: {0},Példaérték: {0},Pavyzdinė reikšmė: {0},Nilai contoh: {0},Прыклад значэння: {0},Примерна стойност: {0},Мысал мәні: {0},Пример за вредност: {0},Жишээ утга: {0},Пример вредности: {0},Приклад значення: {0},ערך לדוגמה: {0},उदाहरण मूल्य: {0}
+[HEADER],[ID],[BASE],[EN],[PT],[ID],[KO],[TR],[BN],[AZ],[PL],[FR],[FA],[HI],[AR],[VI],[ZH],[IT],[TH],[DE],[ES],[RU],[JA],[AF],[SQ],[BS],[CA],[DA],[SK],[SL],[ET],[FI],[RO],[SV],[CS],[UZ],[ZU],[NL],[HU],[LT],[MS],[BE],[BG],[KK],[MK],[MN],[SR],[UK],[IW],[MR]
+demo,title,LOCALIZATION DEMO,LOCALIZATION DEMO,DEMONSTRAÇÃO DE LOCALIZAÇÃO,DEMO LOKALISASI,현지화 데모,YERELLEŞTİRME DEMOSU,স্থানীয়করণ ডেমো,LOKALİZASİYA DEMO,DEMO LOKALIZACJI,DÉMO DE LOCALISATION,نسخه آزمایشی محلی‌سازی,स्थानीयकरण डेमो,عرض توضيحي للترجمة,BẢN DEMO ĐỊNH VỊ,本地化演示,DIMOSTRAZIONE DI LOCALIZZAZIONE,การสาธิตการแปลภาษา,LOKALISIERUNGSDEMO,DEMOSTRACIÓN DE LOCALIZACIÓN,ДЕМОНСТРАЦИЯ ЛОКАЛИЗАЦИИ,ローカライズデモ,LOKALISERINGSDEMO,DEMO E LOKALIZIMIT,DEMO LOKALIZACIJE,DEMOSTRACIÓ DE LOCALITZACIÓ,LOKALISERINGSDEMO,UKÁŽKA LOKALIZÁCIE,PREDSTAVITEV LOKALIZACIJE,LOKALISEERIMISE DEMO,LOKALISOINTI-DEMO,DEMONSTRAȚIE DE LOCALIZARE,LOKALISERINGSDEMO,UKÁZKA LOKALIZACE,MAHALLIYLASHTIRISH DEMO,IDEMO YOKUTHUTHUKISWA KWENDAWO,LOCALISATIEDEMO,LOKALIZÁCIÓS DEMÓ,LOKALIZACIJOS DEMONSTRACIJA,DEMO PENYELOKATAN,ДЭМАНСТРАЦЫЯ ЛАКАЛІЗАЦЫІ,ДЕМО НА ЛОКАЛИЗАЦИЯ,ЖЕРГІЛІКТЕНУ ДЕМОСЫ,ДЕМО НА ЛОКАЛИЗАЦИЈА,БАЙГУУЛАЛТЫН ДЕМО,ДЕМО ЛОКАЛИЗАЦИЈЕ,ДЕМО-ВЕРСІЯ ЛОКАЛІЗАЦІЇ,הדגמת לוקליזציה,स्थानिकीकरण डेमो
+demo,description,Change Text Test Google Sync,Change Text Test Google Sync,Alterar texto Teste Sincronização do Google,Ubah Teks Uji Sinkronisasi Google,텍스트 변경 테스트 Google 동기화,Metni Değiştir Test Google Senkronizasyonu,টেক্সট পরিবর্তন পরীক্ষা গুগল সিঙ্ক,Mətn Dəyişdirmə Testi Google Sync,Zmień tekst Test Google Sync,Modifier le texte Test de synchronisation Google,تغییر متن تست همگام‌سازی گوگل,"टेक्स्ट बदलें, गूगल सिंक का परीक्षण करें",تغيير نص الاختبار مزامنة جوجل,Thay đổi văn bản Kiểm tra Đồng bộ hóa Google,更改文本测试 Google 同步,Modifica il testo Prova la sincronizzazione con Google,เปลี่ยนข้อความทดสอบการซิงค์ Google,Text ändern Test Google Sync,Prueba de cambio de texto Sincronización de Google,Проверить текст. Проверить синхронизацию с Google.,テキスト変更テスト Google同期,Verander tekstoets Google Sync,Testi i ndryshimit të tekstit Google Sync,Promjena teksta Test Google Sync,Canvi de text Prova de sincronització de Google,Skift tekst Test Google Synkroniser,Zmeniť text Testovať synchronizáciu Google,Spremeni besedilo Preizkus Google Sync,Muuda teksti Google Synci testimine,Muuta tekstiä Testaa Google Syncia,Schimbare text Test Google Sync,Ändra texttest Google Sync,Změna textu Test Google Sync,Matnni o'zgartirish Google Sync sinovi,Shintsha Ukuhlolwa Kombhalo kwe-Google Sync,Tekst wijzigen Test Google Sync,Szöveg módosítása a Google Sync tesztelése során,Keisti tekstą „Google Sync“ testavimas,Uji Tukar Teks Google Sync,Змяніць тэкст Тэст Google Sync,Промяна на текста Тест Google Sync,Мәтінді өзгерту Google Sync сынағы,Промена на текст Тест Google Sync,Текстийг өөрчлөх Google Sync-ийг турших,Промена текста Тест Google синхронизације,Зміна тексту Тестування синхронізації Google,שינוי טקסט בדיקת גוגל סנכרון,मजकूर बदला चाचणी गूगल सिंक
+demo,welcome,Welcome!,Welcome!,Bem-vindo!,Selamat datang!,환영!,Hoş geldin!,স্বাগতম!,Xoş gəlmisiniz!,Powitanie!,Accueillir!,خوش آمدید!,स्वागत!,مرحباً!,Chào mừng!,欢迎！,Benvenuto!,ยินดีต้อนรับ!,Willkommen!,¡Bienvenido!,Добро пожаловать!,いらっしゃいませ！,Welkom!,Mirë se vini!,Dobrodošli!,Benvingut/da!,Velkomst!,Vitajte!,Dobrodošli!,Tere tulemast!,Tervetuloa!,Bun venit!,Välkomna!,Vítejte!,Xush kelibsiz!,Siyakwamukela!,Welkom!,Üdvözöljük!,Sveiki atvykę!,Selamat datang!,Вітаем!,Добре дошли!,Қош келдіңіз!,Добредојде!,Тавтай морил!,Добродошли!,Ласкаво просимо!,קַבָּלַת פָּנִים!,स्वागत आहे!
+demo,current,Current language,Current language,Idioma atual,Bahasa saat ini,현재 언어,Mevcut dil,বর্তমান ভাষা,Cari dil,Aktualny język,Langue actuelle,زبان فعلی,वर्तमान भाषा,اللغة الحالية,Ngôn ngữ hiện tại,当前语言,Lingua attuale,ภาษาปัจจุบัน,Aktuelle Sprache,Idioma actual,Текущий язык,現在の言語,Huidige taal,Gjuha aktuale,Trenutni jezik,Idioma actual,Nuværende sprog,Aktuálny jazyk,Trenutni jezik,Praegune keel,Nykyinen kieli,Limba curentă,Nuvarande språk,Aktuální jazyk,Joriy til,Ulimi lwamanje,Huidige taal,Jelenlegi nyelv,Dabartinė kalba,Bahasa semasa,Бягучая мова,Текущ език,Ағымдағы тіл,Тековен јазик,Одоогийн хэл,Тренутни језик,Поточна мова,השפה הנוכחית,सध्याची भाषा
+demo,choose,Choose a language,Choose a language,Escolha um idioma,Pilih bahasa,언어를 선택하세요,Bir dil seçin,একটি ভাষা নির্বাচন করুন,Dil seçin,Wybierz język,Choisissez une langue,یک زبان انتخاب کنید,एक भाषा चुनें,اختر لغة,Chọn ngôn ngữ,选择一种语言,Scegli una lingua,เลือกภาษา,Wählen Sie eine Sprache,Elige un idioma,Выберите язык,言語を選択してください,Kies 'n taal,Zgjidh një gjuhë,Odaberite jezik,Trieu un idioma,Vælg et sprog,Vyberte jazyk,Izberite jezik,Valige keel,Valitse kieli,Alegeți o limbă,Välj ett språk,Vyberte jazyk,Tilni tanlang,Khetha ulimi,Kies een taal,Válasszon nyelvet,Pasirinkite kalbą,Pilih bahasa,Выберыце мову,Изберете език,Тілді таңдаңыз,Изберете јазик,Хэл сонгох,Изаберите језик,Виберіть мову,בחר שפה,भाषा निवडा
+demo,sample.count,Example value: {0},Example value: {0},Valor de exemplo: {0},Contoh nilai: {0},예시 값: {0},Örnek değer: {0},উদাহরণ মান: {0},Nümunə dəyəri: {0},Przykładowa wartość: {0},Exemple de valeur : {0},مقدار مثال: {0},उदाहरण मान: {0},مثال على القيمة: {0},Ví dụ giá trị: {0},示例值：{0},Esempio di valore: {0},ค่าตัวอย่าง: {0},Beispielwert: {0},Valor de ejemplo: {0},Пример значения: {0},例の値: {0},Voorbeeldwaarde: {0},Shembull vlere: {0},Primjer vrijednosti: {0},Valor d'exemple: {0},Eksempelværdi: {0},Príklad hodnoty: {0},Primer vrednosti: {0},Näidisväärtus: {0},Esimerkkiarvo: {0},Valoare exemplu: {0},Exempelvärde: {0},Příklad hodnoty: {0},Misol qiymati: {0},Inani lesibonelo: {0},Voorbeeldwaarde: {0},Példaérték: {0},Pavyzdinė reikšmė: {0},Nilai contoh: {0},Прыклад значэння: {0},Примерна стойност: {0},Мысал мәні: {0},Примерна вредност: {0},Жишээ утга: {0},Пример вредности: {0},Приклад значення: {0},ערך לדוגמה: {0},उदाहरण मूल्य: {0}
 parser,csv.quoted,"Quoted comma, ""sample""
 Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line.","Quoted comma, ""sample""
-Second line."
+Second line.","Vírgula entre aspas, ""exemplo""
+Segunda linha.","Tanda kutip koma, ""sampel""
+Baris kedua.","따옴표로 묶인 쉼표, ""샘플""
+두 번째 줄.","Tırnak içinde virgül, ""örnek""
+İkinci satır.","উদ্ধৃত কমা, 'নমুনা'
+দ্বিতীয় লাইন।","Sitat gətirilmiş vergül, ""nümunə""
+İkinci sətir.","Cudzysłów: „próbka”
+Drugi wiersz.","Virgule entre guillemets, « exemple »
+Deuxième ligne.","کاما نقل قول شده، ""نمونه""
+خط دوم.","उद्धृत अल्पविराम, ""नमूना""
+दूसरी पंक्ति।","الفاصلة المقتبسة، ""sample""
+السطر الثاني.","Dấu phẩy được trích dẫn, ""mẫu""
+Dòng thứ hai.","带引号的逗号，“示例”
+
+第二行。","Virgola tra virgolette, ""campione""
+Seconda riga.","เครื่องหมายจุลภาคในเครื่องหมายอัญประกาศ ""ตัวอย่าง""
+บรรทัดที่สอง","Angeführtes Komma, „Beispiel“
+Zweite Zeile.","Coma entre comillas, ""muestra""
+Segunda línea.","Запятая в кавычках, ""образец""
+Вторая строка.","引用符付きカンマ、「サンプル」
+2行目。","Aanhalingsteken, ""voorbeeld""
+Tweede reël.","Presje e cituar, ""shembull""
+Rreshti i dytë.","Navodni zarez, ""primjer""
+Drugi red.","Entre cometes, ""exemple""
+Segona línia.","Citationskomma, ""eksempel""
+Anden linje.","Čiarka v úvodzovkách, „príklad“
+Druhý riadok.","V citiranih besedah, ""vzorec""
+Druga vrstica.","Tsitaatides koma, ""näide""
+Teine rida.","Lainausmerkkien välissä oleva pilkku, ""esimerkki""
+Toinen rivi.","Virgulă între ghilimele, „exemplu”
+A doua linie.","Citatkomma, ""exempel""
+Andra raden.","Čárka v uvozovkách, „ukázka“
+Druhý řádek.","Vergul qo'shtirnoq ichida, ""namuna""
+Ikkinchi qator.","Ikhoma ecashuniwe, ""isampula""
+Umugqa wesibili.","Aanhalingstekens, ""voorbeeld""
+Tweede regel.","Idézőjelbe tett vessző, ""minta""
+Második sor.","Kablelis kabutėse, „pavyzdys“
+Antra eilutė.","Koma yang dipetik, ""contoh""
+Baris kedua.","У двукоссі коска, ""прыклад""
+Другі радок.","Цитирана запетая, „пример“
+Втори ред.","Тырнақшаға алынған үтір, ""үлгі""
+Екінші жол.","Цитирана запирка, „примерок“
+Втор ред.","Хашилттай таслал, ""дээж""
+Хоёр дахь мөр.","Наводник, „пример“
+Други ред.","В лапках кома, ""зразок""
+Другий рядок.","פסיק במירכאות, ""דוגמה""
+שורה שנייה.","उद्धृत स्वल्पविराम, ""नमुना""
+दुसरी ओळ."
