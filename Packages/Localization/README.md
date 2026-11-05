@@ -1,84 +1,33 @@
 # Localization System (Package)
 
-A production-ready, data-driven localization architecture for Unity engineered with **SOLID principles**, supporting **47 languages**, event-driven UI text and font bindings (`LocalizedText`, `LocalizationTextFontController`, `LanguageDropdown`), $O(1)$ parametric lookups (`LocalizationManager.Get`), RFC 4180 multiline CSV/Excel parsing, multi-tier fallback resolution, persistent language preferences, and full support for **TextMesh Pro** (`TextMeshProUGUI`, `TMP_Text`, `TMP_Dropdown`) and legacy Unity UI.
+A lightweight, data-driven localization package for Unity engineered with **SOLID principles**. Supports **47 languages**, Google Sheets syncing without account login, TextMesh Pro bindings with **Inspector autocomplete**, and multi-tier fail-safe fallbacks.
 
 ---
 
-## Architecture Overview
+## ✨ Features
 
-The system is designed with a **data-driven, decoupled architecture** that isolates localization data, core management logic, and UI view components. The package operates completely autonomously through its components—**no glue or demo scripts required**.
-
-```mermaid
-flowchart TD
-    subgraph Data Layer
-        CSV["LocalizationDemo.csv / .xlsx<br/>(RFC 4180 Table)"]
-        SO["LanguageSettings<br/>(ScriptableObject Font Maps)"]
-    end
-
-    subgraph Core System
-        LM["LocalizationManager<br/>(Singleton / Facade)"]
-        Cache["Dictionary&lt;string, LocalizationEntry&gt;<br/>(In-Memory O(1) Cache)"]
-    end
-
-    subgraph Event Bus
-        EV["Action OnLanguageChanged<br/>(Observer Event)"]
-    end
-
-    subgraph Autonomous View Layer
-        LT["LocalizedText<br/>(TextMesh Pro / UI.Text)"]
-        LD["LanguageDropdown<br/>(TMP_Dropdown / UI.Dropdown)"]
-        FC["LocalizationTextFontController<br/>(TMP Typography Swap)"]
-        Custom["Custom Gameplay UI / Scripts"]
-    end
-
-    CSV -->|Parsed into memory| LM
-    SO -->|Font references| LM
-    LM -->|Populates| Cache
-    LM -->|Fires on language change| EV
-    EV -->|Notifies| LT
-    EV -->|Notifies| LD
-    EV -->|Notifies| FC
-    EV -->|Notifies| Custom
-    LT -->|Fetches localized text & format args| LM
-    LD -->|Queries available languages & sets active| LM
-    FC -->|Requests active font asset| LM
-```
+- **Zero-Code UI Binding**: Attach `LocalizedText` to any TextMesh Pro (`TextMeshProUGUI`, `TMP_Text`) or legacy `UI.Text`.
+- **Inspector Autocomplete & Live Preview**: Filter and pick keys directly in the Unity Inspector with live previews in Edit Mode.
+- **Autonomous Language Dropdown**: Add `LanguageDropdown` to a `TMP_Dropdown` or `UI.Dropdown` to populate all 47 languages and handle switching automatically.
+- **Google Sheets & Excel Sync**: Edit translations online and sync directly into Unity without logging in.
+- **Deterministic Fallbacks**: Missing keys cascade cleanly (`Active Language -> English -> Base Text -> [id]`).
+- **Parametric Formatting**: Inject variables into localized templates (`"Score: {0}"`).
 
 ---
 
-## SOLID Principles Applied
+## 🚀 Quick Usage
 
-- **Single Responsibility (SRP)**: Each component has one job. `LocalizationManager` manages data, `LocalizedText` binds text to UI, `LanguageDropdown` handles dropdown switching, `LocalizationTextFontController` swaps typography.
-- **Open-Closed (OCP)**: Adding new languages or keys requires zero code changes—simply add rows/columns to the CSV or Excel table.
-- **Liskov Substitution (LSP)**: `LocalizedText` supports `TextMeshProUGUI`, `TMP_Text`, and `Text` interchangeably. `LanguageDropdown` supports `TMP_Dropdown` and `Dropdown` interchangeably.
-- **Interface Segregation (ISP)**: UI components only consume the specific methods and events they need.
-- **Dependency Inversion (DIP)**: Gameplay and UI rely on high-level localization abstractions rather than raw file parsing.
+### In Inspector
+1. Add `LocalizedText` to your text element.
+2. Click **Select...** to choose an ID from your table.
+3. Add `LanguageDropdown` to your dropdown component.
 
----
-
-## Quick Start
-
-### 1. In the Inspector
-- Add `LocalizedText` to any TextMesh Pro (`TextMeshProUGUI`) or legacy `Text` element.
-- Enter the `localizationID` (e.g. `welcome`, `sample.count`).
-- (Optional) Provide format arguments in `formatArgs`.
-- Add `LanguageDropdown` to any `TMP_Dropdown` or `Dropdown` to enable autonomous language selection.
-
-### 2. In Code
+### In Code
 ```csharp
-// Simple lookup
 string greeting = LocalizationManager.Get("welcome");
-
-// Parametric formatting
-string scoreText = LocalizationManager.Get("sample.count", 7);
-
-// Switch language
+string score = LocalizationManager.Get("sample.count", 100);
 LocalizationManager.Instance.SetLanguage(LocalizationManager.GameLanguage.PT);
 ```
 
-### 3. Translation Table
-Tables follow RFC 4180 standard with headers:
-`[HEADER],[ID],[BASE],[EN],[PT],[ES],[JA]...`
-
-Live collaborative Google Sheets table:
-[Open Live Google Sheet (Localization System Table)](https://docs.google.com/spreadsheets/d/1btSFEzsGtIo0DuB84bUVHRrYSqQX_-0YleDijoFUl3Q/edit?gid=0#gid=0)
+### Google Sheet Sync
+Go to **Tools > Localization > Sync from Google Sheet...** to download the latest translations without logging into any Google account.
