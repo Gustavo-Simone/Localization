@@ -148,9 +148,4 @@ A complete, pre-built test scene is included at:
 1. Extract [`Localization-Package.zip`](Localization-Package.zip) into your project's `Packages/Localization` directory.
 2. Add `"com.localization": "file:Localization"` to your `Packages/manifest.json`.
 
----
 
-## 🧪 Automated Testing
-
-The package includes automated tests for the **Unity Test Framework (UTF)**.
-Open **Window > General > Test Runner** and click **Run All** under **EditMode** to verify CSV parsing, quote handling, fallback resolution, and parameter formatting.

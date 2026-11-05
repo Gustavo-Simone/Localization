@@ -81,6 +81,7 @@ public class LocalizationManager : MonoBehaviour
         public string Category;  // SHOP, DIALOGUE, etc.
         public string ID;        // NoAdsPack_Title, etc.
         public string Base;      // Base text (English)
+        [System.NonSerialized]
         public Dictionary<GameLanguage, string> Translations = new Dictionary<GameLanguage, string>();
     }
 
