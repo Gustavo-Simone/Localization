@@ -5,58 +5,61 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![TextMesh Pro](https://img.shields.io/badge/UI-TextMesh_Pro_%26_uGUI-orange.svg)](https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/index.html)
 
-A lightweight, data-driven localization architecture for Unity engineered with **SOLID principles**. Designed for game developers and studios who want a clean, zero-bloat translation pipeline supporting **47 languages**, Google Sheets syncing without account login, TextMesh Pro bindings with **Inspector autocomplete**, and multi-tier fail-safe fallbacks.
+A lightweight, data-driven localization architecture for Unity engineered with **SOLID principles**. Designed for game developers and studios who want a clean, zero-boilerplate translation pipeline supporting **47 languages**, 1-click Google Sheets syncing without account login, TextMesh Pro bindings with **Inspector autocomplete**, and multi-tier fail-safe fallbacks.
 
 ---
 
-## ✨ Key Features
+## 🛠 What It Does & How It Works
 
-- 🎯 **Zero-Code UI Binding**: Drop `LocalizedText` onto any TextMesh Pro (`TextMeshProUGUI`, `TMP_Text`) or legacy `UI.Text` component. Select an ID from the dropdown, and you're done.
-- 🔍 **Inspector Autocomplete & Live Preview**: Search and select keys directly in the Unity Inspector with live translation previews in Edit Mode before hitting Play.
-- 🌐 **47 Pre-Configured Languages**: Complete enum with native language names, device language auto-detection, and persistent player preferences.
-- 🔽 **Autonomous Language Dropdown**: Add `LanguageDropdown` to a `TMP_Dropdown` or `UI.Dropdown` to instantly populate all languages and handle switching without any glue scripts.
-- 📊 **Google Sheets & Excel Sync**: Edit translations online via Google Sheets and sync directly into Unity with one click—**no API keys, logins, or OAuth needed**.
-- 🛡 **Fail-Safe Fallbacks**: If a translation is missing, it cascades cleanly: `Active Language ➔ English ➔ Base Text ➔ [id]` so your game never throws null exceptions or crashes.
-- ⚡ **Parametric Formatting**: Pass arguments like scores, timers, or player names into templates like `"Example value: {0}"` via code or Inspector.
-- 📦 **1-Click Installation**: Available as a `.unitypackage` download or via Unity Package Manager (UPM).
+### 1. What It Does
+- **Automates Game Localization**: Binds in-game UI labels directly to unique Localization IDs without writing custom glue code for every screen.
+- **Supports 47 Languages**: Provides a built-in language enum, native display names, device language detection, and player preference saving.
+- **Works with TextMesh Pro & uGUI**: Works interchangeably on `TextMeshProUGUI`, 3D `TMP_Text`, and legacy `UI.Text`.
+
+### 2. How It Works (Technical Overview)
+- **Google Sheets as Live CMS**: Your team manages translations in Google Sheets. You can even use `=GOOGLETRANSLATE(text, "en", "pt")` formulas—Google calculates them on the cloud, and Unity exports the final translated strings.
+- **Zero-Auth HTTP Export**: Unity requests `https://docs.google.com/spreadsheets/d/{id}/export?format=csv` directly. As long as the sheet is shared with *"Anyone with the link can view"*, no Google logins, API tokens, or OAuth credentials are required.
+- **In-Memory Hash Map Cache**: At startup, `LocalizationManager` parses the RFC 4180 CSV table into a dictionary (`Dictionary<string, LocalizationEntry>`) for instant $O(1)$ memory lookups during gameplay.
+- **Reactive Event Bus**: Changing language fires the `OnLanguageChanged` action. All `LocalizedText` and `LanguageDropdown` components update reactively—**zero per-frame polling**.
+- **Deterministic Fallback Cascade**: If a cell is blank or missing, the engine gracefully cascades:
+  `Active Language ➔ English (EN) ➔ Base Text ➔ [id]`
+  Your game will never throw null exceptions or crash due to missing strings.
 
 ---
 
 ## 🏗 Architecture Overview
 
-The system isolates translation data, core lookup logic, and UI views using a decoupled, event-driven design:
-
 ```mermaid
 flowchart TD
-    subgraph Data Layer
-        CSV["Google Sheet / CSV / Excel<br/>(RFC 4180 Table)"]
-        SO["LanguageSettings<br/>(Font Mapping Assets)"]
+    subgraph Live CMS & Storage
+        GS["Google Sheets<br/>(Live Online Table / GOOGLETRANSLATE)"]
+        CSV["LocalizationDemo.csv<br/>(RFC 4180 Standard)"]
     end
 
-    subgraph Core System
+    subgraph Core Engine
         LM["LocalizationManager<br/>(Singleton / Facade)"]
-        Cache["In-Memory Dictionary<br/>(O(1) Instant Lookups)"]
+        Cache["In-Memory Dictionary Cache<br/>(O(1) Instant Lookups)"]
     end
 
-    subgraph Event Bus
-        EV["OnLanguageChanged<br/>(Reactive Event)"]
+    subgraph Reactive Event Bus
+        EV["OnLanguageChanged Action<br/>(Observer Pattern)"]
     end
 
-    subgraph UI Views
-        LT["LocalizedText<br/>(TextMesh Pro & Text)"]
-        LD["LanguageDropdown<br/>(TMP & UI Dropdowns)"]
+    subgraph UI View Layer
+        LT["LocalizedText Component<br/>(TextMesh Pro & UI.Text)"]
+        LD["LanguageDropdown Component<br/>(TMP & UI Dropdowns)"]
         FC["LocalizationTextFontController<br/>(Typography Swap)"]
     end
 
-    CSV -->|Loaded on startup| LM
-    SO -->|Font rules| LM
+    GS -->|1-Click Editor Sync| CSV
+    CSV -->|Parsed on Awake| LM
     LM -->|Populates| Cache
-    LM -->|Fires on switch| EV
+    LM -->|Fires on language change| EV
     EV -->|Notifies| LT
     EV -->|Notifies| LD
     EV -->|Notifies| FC
-    LT -->|Fetches text & args| LM
-    LD -->|Changes active language| LM
+    LT -->|Fetches string & format args| LM
+    LD -->|Sets active language| LM
 ```
 
 ### SOLID Principles in Practice
@@ -73,18 +76,18 @@ flowchart TD
 
 ## 🚀 Quick Start Guide
 
-### 1. In the Inspector (No Coding Required)
+### 1. In the Inspector (Zero Code)
 1. Add [`LocalizedText`](Packages/Localization/Scripts/LocalizedText.cs) to any GameObject with `TextMeshProUGUI` or `Text`.
 2. Click **Select...** in the Inspector to search and pick a **Localization ID** from your table.
-3. (Optional) Provide format arguments in `Format Args` if the string contains `{0}`, `{1}`, etc.
+3. (Optional) Provide format arguments in `Format Args` if the string contains templates like `{0}`.
 4. Add [`LanguageDropdown`](Packages/Localization/Scripts/LanguageDropdown.cs) to any `TMP_Dropdown` or `UI.Dropdown` to automatically populate languages and handle user selection.
 
 ### 2. In Code
 ```csharp
-// Simple text lookup
+// Simple string lookup
 string greeting = LocalizationManager.Get("welcome");
 
-// Parametric text with formatted arguments
+// Formatted string with positional arguments ({0})
 string scoreDisplay = LocalizationManager.Get("sample.count", currentScore);
 
 // Switch language at runtime
@@ -98,24 +101,23 @@ LocalizationManager.Instance.OnLanguageChanged += () => {
 
 ---
 
-## 📊 Translation Table & Google Sheets Sync
+## 📊 Google Sheets Sync & Translation Formulas
 
-Translations are managed via standard RFC 4180 CSV tables (or Excel `.xlsx` workbooks).
+Translations can be edited live on Google Sheets and synced with 1 click:
 
 🔗 **[Open Live Google Sheet (Localization System Table)](https://docs.google.com/spreadsheets/d/1btSFEzsGtIo0DuB84bUVHRrYSqQX_-0YleDijoFUl3Q/edit?gid=0#gid=0)**
 
-### 1-Click Sync from Google Sheets (No Login Required)
-1. Ensure your Google Sheet is set to **"Anyone with the link can view"** (File > Share > General access).
+### 1-Click Sync (No Login Required)
+1. Ensure your Google Sheet is shared with **"Anyone with the link can view"** (File > Share > General access).
 2. In Unity, go to **Tools > Localization > Sync from Google Sheet...**.
-3. Click **Download & Sync CSV**. Unity automatically downloads the sheet, updates `Assets/Data/LocalizationDemo.csv`, and refreshes all bindings.
+3. Click **Download & Sync CSV**. Unity automatically downloads the evaluated table, updates `Assets/Data/LocalizationDemo.csv`, and refreshes the scene.
 
-### Table Schema
-```csv
-[HEADER],[ID],[BASE],[EN],[PT],[ES],[JA]...
-demo,title,LOCALIZATION DEMO,LOCALIZATION DEMO,DEMONSTRAÇÃO DE LOCALIZAÇÃO,DEMOSTRACIÓN DE LOCALIZACIÓN,ローカライズのデモ
-demo,welcome,Welcome!,Welcome!,Boas-vindas!,¡Bienvenido!,ようこそ！
-demo,sample.count,Example value: {0},Example value: {0},Valor de exemplo: {0},Valor de ejemplo: {0},値の例：{0}
+### Using Google Translate Formulas
+You can use `=GOOGLETRANSLATE` directly in your sheet:
+```excel
+=GOOGLETRANSLATE($C2, "en", "pt")
 ```
+When exported, Google calculates the translation on its servers, and Unity downloads the evaluated text rather than the formula string.
 
 ---
 
@@ -133,7 +135,6 @@ A complete, pre-built test scene is included at:
 ## 📦 Installation Options
 
 ### Option 1: UnityPackage Download (.unitypackage)
-The simplest way to add the system to any existing Unity project:
 1. Download [**`LocalizationSystem.unitypackage`**](LocalizationSystem.unitypackage).
 2. In Unity, go to **Assets > Import Package > Custom Package...** (or double-click the file).
 3. Click **Import**.

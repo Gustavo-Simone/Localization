@@ -4,23 +4,22 @@ A lightweight, data-driven localization package for Unity engineered with **SOLI
 
 ---
 
-## ✨ Features
+## 🛠 What It Does & How It Works
 
-- **Zero-Code UI Binding**: Attach `LocalizedText` to any TextMesh Pro (`TextMeshProUGUI`, `TMP_Text`) or legacy `UI.Text`.
-- **Inspector Autocomplete & Live Preview**: Filter and pick keys directly in the Unity Inspector with live previews in Edit Mode.
-- **Autonomous Language Dropdown**: Add `LanguageDropdown` to a `TMP_Dropdown` or `UI.Dropdown` to populate all 47 languages and handle switching automatically.
-- **Google Sheets & Excel Sync**: Edit translations online and sync directly into Unity without logging in.
-- **Deterministic Fallbacks**: Missing keys cascade cleanly (`Active Language -> English -> Base Text -> [id]`).
-- **Parametric Formatting**: Inject variables into localized templates (`"Score: {0}"`).
+- **Google Sheets as Live CMS**: Edit translations online using standard text or `=GOOGLETRANSLATE` formulas.
+- **Zero-Auth Sync**: Unity requests the public CSV export URL without API keys, logins, or OAuth.
+- **In-Memory Dictionary Cache**: Instant $O(1)$ lookup complexity during gameplay.
+- **Reactive Event Bus**: `OnLanguageChanged` action notifies UI components reactively without per-frame polling.
+- **Fail-Safe Fallbacks**: Cascades `Active Language -> English -> Base Text -> [id]`.
 
 ---
 
-## 🚀 Quick Usage
+## 🚀 Quick Start
 
 ### In Inspector
-1. Add `LocalizedText` to your text element.
-2. Click **Select...** to choose an ID from your table.
-3. Add `LanguageDropdown` to your dropdown component.
+1. Add `LocalizedText` to any `TextMeshProUGUI` or `Text` component.
+2. Click **Select...** to pick an ID from your table with live preview.
+3. Add `LanguageDropdown` to any dropdown to populate all 47 languages.
 
 ### In Code
 ```csharp
@@ -30,4 +29,4 @@ LocalizationManager.Instance.SetLanguage(LocalizationManager.GameLanguage.PT);
 ```
 
 ### Google Sheet Sync
-Go to **Tools > Localization > Sync from Google Sheet...** to download the latest translations without logging into any Google account.
+Go to **Tools > Localization > Sync from Google Sheet...** to download the latest translations without logging in.
