@@ -103,21 +103,28 @@ LocalizationManager.Instance.OnLanguageChanged += () => {
 
 ## 📊 Google Sheets Sync & Translation Formulas
 
-Translations can be edited live on Google Sheets and synced with 1 click:
+Translations can be edited live on Google Sheets and synced into Unity with 1 click:
 
 🔗 **[Open Live Google Sheet (Localization System Table)](https://docs.google.com/spreadsheets/d/1btSFEzsGtIo0DuB84bUVHRrYSqQX_-0YleDijoFUl3Q/edit?gid=0#gid=0)**
 
-### 1-Click Sync (No Login Required)
+<p align="center">
+  <img src="Docs/Images/google-sheet-sync.png" alt="Google Sheets Localization Sync in Unity" width="700">
+</p>
+
+### 1-Click Sync Tool (No Login Required)
 1. Ensure your Google Sheet is shared with **"Anyone with the link can view"** (File > Share > General access).
 2. In Unity, go to **Tools > Localization > Sync from Google Sheet...**.
-3. Click **Download & Sync CSV**. Unity automatically downloads the evaluated table, updates `Assets/Data/LocalizationDemo.csv`, and refreshes the scene.
+3. Click **Download & Sync CSV**. Unity automatically downloads the evaluated table, updates `Assets/Data/LocalizationDemo.csv`, and refreshes the scene with confirmation in the console.
 
-### Using Google Translate Formulas
-You can use `=GOOGLETRANSLATE` directly in your sheet:
+### Real-Time Auto-Translation via `=GOOGLETRANSLATE`
+All 46 language columns in the table are pre-configured with Google Translate formulas:
 ```excel
-=GOOGLETRANSLATE($C2, "en", "pt")
+=GOOGLETRANSLATE($D2, "en", "pt")
+=GOOGLETRANSLATE($D2, "en", "es")
+=GOOGLETRANSLATE($D2, "en", "ja")
 ```
-When exported, Google calculates the translation on its servers, and Unity downloads the evaluated text rather than the formula string.
+- **Live Updating**: Whenever you type or edit text in the **Base** (`[BASE]`) or **English** (`[EN]`) column, Google Cloud translates it across all 46 languages automatically.
+- **Computed on Export**: When Unity requests the CSV, Google exports the evaluated translated strings rather than the formula text.
 
 ---
 

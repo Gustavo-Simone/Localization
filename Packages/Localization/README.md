@@ -28,5 +28,6 @@ string score = LocalizationManager.Get("sample.count", 100);
 LocalizationManager.Instance.SetLanguage(LocalizationManager.GameLanguage.PT);
 ```
 
-### Google Sheet Sync
-Go to **Tools > Localization > Sync from Google Sheet...** to download the latest translations without logging in.
+### Google Sheet Sync & Auto-Translation
+- Open **Tools > Localization > Sync from Google Sheet...** to download the latest translations without logging in.
+- All language columns support `=GOOGLETRANSLATE($D2, "en", "pt")` formulas, which automatically evaluate upon export into Unity.
