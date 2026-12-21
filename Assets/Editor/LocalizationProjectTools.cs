@@ -62,6 +62,8 @@ public static class LocalizationProjectTools
     {
         Directory.CreateDirectory("Logs");
         File.WriteAllText(ResultPath, "Running Unity " + Application.unityVersion + Environment.NewLine);
+        // Pure logic first: table reader, translation hygiene and key scanner.
+        File.AppendAllText(ResultPath, "OK: " + LocalizationSystem.Editor.LocalizationSelfChecks.Run() + Environment.NewLine);
         OpenDemo();
         if (UnityEngine.Object.FindAnyObjectByType<LocalizationManager>() == null)
             throw new InvalidOperationException("Demo scene is missing LocalizationManager.");
@@ -112,7 +114,7 @@ public static class LocalizationProjectTools
             Require(dropdown.transform.Find("Dropdown List") != null, "Dropdown opens with a valid template.");
             dropdown.Hide();
 
-            var localizedBindings = UnityEngine.Object.FindObjectsByType<LocalizedText>(FindObjectsSortMode.None);
+            var localizedBindings = UnityEngine.Object.FindObjectsByType<LocalizedText>();
             var welcomeBinding = localizedBindings.Single(lb => lb.LocalizationID == "welcome");
             var welcome = welcomeBinding.GetComponent<Text>();
             var sampleCountBinding = localizedBindings.Single(lb => lb.LocalizationID == "sample.count");
@@ -133,15 +135,18 @@ public static class LocalizationProjectTools
                 Require(currentLabel.text == manager.GetLocalizedText("current", language), "Current language label updated for " + language + ".");
             }
 
+            // The sheet is machine translated and its wording changes between exports,
+            // so the expected Portuguese text is read from the table instead of being written here.
             manager.SetLanguage(Language.PT);
-            Require(welcome.text == "Boas-vindas!", "Portuguese sample displayed.");
+            string portuguese = manager.GetLocalizedText("welcome", Language.PT);
+            Require(portuguese != "Welcome!" && welcome.text == portuguese, "Portuguese sample displayed.");
             Require(dropdown.captionText.text.Contains("(PT)"), "Dropdown synchronizes with an external language change.");
             var english = manager.GetLocalizedText("welcome", Language.EN);
             Require(english == "Welcome!" && manager.GetCurrentLanguage() == Language.PT, "Explicit lookup leaves current language unchanged.");
 
             welcomeBinding.enabled = false;
             manager.SetLanguage(Language.EN);
-            Require(welcome.text == "Boas-vindas!", "Disabled binding unsubscribes.");
+            Require(welcome.text == portuguese, "Disabled binding unsubscribes.");
             welcomeBinding.enabled = true;
             Require(welcome.text == "Welcome!", "Re-enabled binding refreshes.");
             Require(LocalizationManager.Get("sample.count", 7) == "Example value: 7", "Static lookup formats arguments.");

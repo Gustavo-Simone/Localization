@@ -1,8 +1,8 @@
 {
   "name": "com.localization",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "displayName": "Localization System",
-  "description": "CSV localization system with 47 languages, ID-based UI text binding, global formatted text lookup, font mapping, and a pre-built demo scene for Unity 6.",
+  "description": "CSV localization for Unity 6 with 47 languages: one-click Google Sheets sync that validates the table before importing it, a project scan that lists the rows the sheet is missing, ID-based UI text binding, English fallback text at the call site (Loc.T / Loc.F), font mapping per language and a pre-built demo scene.",
   "unity": "6000.6",
   "dependencies": {
     "com.unity.ugui": "2.6.0"

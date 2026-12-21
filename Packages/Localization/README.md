@@ -10,7 +10,9 @@ A lightweight, data-driven localization package for Unity engineered with **SOLI
 - **Zero-Auth Sync**: Unity requests the public CSV export URL without API keys, logins, or OAuth.
 - **In-Memory Dictionary Cache**: Instant $O(1)$ lookup complexity during gameplay.
 - **Reactive Event Bus**: `OnLanguageChanged` action notifies UI components reactively without per-frame polling.
-- **Fail-Safe Fallbacks**: Cascades `Active Language -> English -> Base Text -> [id]`.
+- **Fail-Safe Fallbacks**: Cascades `Active Language -> English -> Base Text -> [id]`. `Loc.T("id", "English text")` ends in the English text written at the call site instead of `[id]`.
+- **Validated Sync**: A sign-in page or the wrong tab never replaces the CSV. While the sheet is still translating (`Loading...`) the sync waits for it, and a cell that is not ready keeps the translation the project already has.
+- **Key Scan**: Lists the IDs the project uses that the sheet has no row for and builds the rows to paste.
 
 ---
 
@@ -23,11 +25,14 @@ A lightweight, data-driven localization package for Unity engineered with **SOLI
 
 ### In Code
 ```csharp
+title.text = Loc.T("Shop_Title", "SHOP");                       // English shown until the sheet has the row
+day.text = Loc.F("Event_Day", "DAY {0} OF {1}", day, total);
 string greeting = LocalizationManager.Get("welcome");
 string score = LocalizationManager.Get("sample.count", 100);
 LocalizationManager.Instance.SetLanguage(LocalizationManager.GameLanguage.PT);
 ```
 
 ### Google Sheet Sync & Auto-Translation
-- Open **Tools > Localization > Sync from Google Sheet...** to download the latest translations without logging in.
+- Open **Tools > Localization > Sync from Google Sheet...**, create the settings asset, paste the sheet link, assign the CSV asset and press **Sync Now**. Afterwards **Tools > Localization > Sync Now** syncs in one click.
+- **Scan Project** lists the keys the sheet is missing; **Copy N Rows for the Sheet** puts them on the clipboard with their translation formulas.
 - All language columns support `=GOOGLETRANSLATE($D2, "en", "pt")` formulas, which automatically evaluate upon export into Unity.

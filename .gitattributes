@@ -1,0 +1,44 @@
+# Unity text & YAML normalization
+* text=auto eol=lf
+
+*.cs diff=csharp text
+*.cginc text
+*.shader text
+*.compute text
+*.hlsl text
+*.glslinc text
+*.json text
+*.md text
+*.txt text
+*.csv text
+*.asmdef text
+*.asmref text
+*.uss text
+*.uxml text
+
+# Unity YAML assets
+*.mat merge=unityyamlmerge eol=lf
+*.anim merge=unityyamlmerge eol=lf
+*.unity merge=unityyamlmerge eol=lf
+*.prefab merge=unityyamlmerge eol=lf
+*.physicsMaterial2D merge=unityyamlmerge eol=lf
+*.physicMaterial merge=unityyamlmerge eol=lf
+*.asset merge=unityyamlmerge eol=lf
+*.meta merge=unityyamlmerge eol=lf
+*.controller merge=unityyamlmerge eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.psd binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.xlsx binary
+*.zip binary
+*.tgz binary
+*.unitypackage binary

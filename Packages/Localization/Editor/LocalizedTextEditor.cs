@@ -4,16 +4,18 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Localization.Editor
+namespace LocalizationSystem.Editor
 {
     [CustomEditor(typeof(LocalizedText))]
     [CanEditMultipleObjects]
     public class LocalizedTextEditor : UnityEditor.Editor
     {
+        private const int MaxShownKeys = 15;
+
         private SerializedProperty idProp;
         private SerializedProperty formatArgsProp;
         private string searchFilter = "";
-        private bool showKeySelector = false;
+        private bool showKeySelector;
 
         private void OnEnable()
         {
@@ -25,131 +27,131 @@ namespace Localization.Editor
         {
             serializedObject.Update();
 
-            var availableKeys = LocalizationEditorUtility.GetAvailableKeys(out var previews);
+            List<string> availableKeys = LocalizationEditorUtility.GetAvailableKeys(out Dictionary<string, string> previews);
             string currentId = idProp.stringValue ?? "";
 
             EditorGUILayout.Space(4);
             EditorGUILayout.LabelField("Localization Binding", EditorStyles.boldLabel);
 
-            // 1. ID Field with Dropdown Button
+            // 1. ID field with the key picker button
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.PropertyField(idProp, new GUIContent("Localization ID"));
-            if (availableKeys.Count > 0)
+            if (availableKeys.Count > 0 &&
+                GUILayout.Button(showKeySelector ? "Close" : "Select...", EditorStyles.miniButton, GUILayout.Width(70)))
             {
-                if (GUILayout.Button(showKeySelector ? "Close" : "Select...", EditorStyles.miniButton, GUILayout.Width(70)))
-                {
-                    showKeySelector = !showKeySelector;
-                }
+                showKeySelector = !showKeySelector;
             }
             EditorGUILayout.EndHorizontal();
 
-            // 2. Searchable Key Selector Popup
+            // 2. Searchable key list: matches the ID or its English text
             if (showKeySelector && availableKeys.Count > 0)
             {
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("Select from Table Keys (" + availableKeys.Count + "):", EditorStyles.miniBoldLabel);
+                EditorGUILayout.LabelField("Select from table keys (" + availableKeys.Count + "):", EditorStyles.miniBoldLabel);
                 searchFilter = EditorGUILayout.TextField("Filter", searchFilter);
 
                 int displayed = 0;
-                foreach (var key in availableKeys)
+                foreach (string key in availableKeys)
                 {
+                    string preview = previews.TryGetValue(key, out string value) ? value : "";
                     if (!string.IsNullOrEmpty(searchFilter) &&
-                        key.IndexOf(searchFilter, System.StringComparison.OrdinalIgnoreCase) < 0)
+                        key.IndexOf(searchFilter, System.StringComparison.OrdinalIgnoreCase) < 0 &&
+                        preview.IndexOf(searchFilter, System.StringComparison.OrdinalIgnoreCase) < 0)
                         continue;
 
-                    string preview = previews.TryGetValue(key, out var p) ? p : "";
-                    string label = string.IsNullOrEmpty(preview) ? key : $"{key}  —  \"{preview}\"";
-
+                    string label = string.IsNullOrEmpty(preview) ? key : $"{key}  —  \"{OneLine(preview)}\"";
                     if (GUILayout.Button(label, EditorStyles.label))
                     {
                         idProp.stringValue = key;
+                        currentId = key;
                         showKeySelector = false;
                         GUI.FocusControl(null);
                         break;
                     }
-                    if (++displayed >= 15)
+                    if (++displayed >= MaxShownKeys)
                     {
-                        EditorGUILayout.LabelField("... type in filter to search more", EditorStyles.centeredGreyMiniLabel);
+                        EditorGUILayout.LabelField("... type in the filter to narrow the list", EditorStyles.centeredGreyMiniLabel);
                         break;
                     }
                 }
                 EditorGUILayout.EndVertical();
             }
 
-            // 3. Validation Badge
+            // 3. Validation
+            bool known = previews.ContainsKey(currentId);
             if (string.IsNullOrWhiteSpace(currentId))
             {
-                EditorGUILayout.HelpBox("Please select or enter a Localization ID.", MessageType.Info);
+                EditorGUILayout.HelpBox("Select or enter a Localization ID.", MessageType.Info);
             }
-            else if (previews.ContainsKey(currentId))
+            else if (known)
             {
-                string rawTranslation = previews[currentId];
-                EditorGUILayout.HelpBox($"✓ Key exists in table\nBase/EN: \"{rawTranslation}\"", MessageType.None);
+                EditorGUILayout.HelpBox($"✓ Key exists in the table\nEnglish: \"{previews[currentId]}\"", MessageType.None);
+            }
+            else if (availableKeys.Count == 0)
+            {
+                EditorGUILayout.HelpBox("No localization table found. Assign the CSV in Tools > Localization > Sync from Google Sheet.", MessageType.Info);
             }
             else
             {
-                EditorGUILayout.HelpBox($"⚠ Key \"{currentId}\" not found in active table. It will fallback to \"[{currentId}]\".", MessageType.Warning);
+                EditorGUILayout.HelpBox(
+                    $"Key \"{currentId}\" is not in the table yet. The text authored on this object is shown until its row " +
+                    "is added to the sheet (Tools > Localization > Sync from Google Sheet lists the missing rows).",
+                    MessageType.Warning);
             }
 
             EditorGUILayout.Space(4);
 
-            // 4. Format Arguments
-            EditorGUILayout.PropertyField(formatArgsProp, new GUIContent("Format Args ({0}, {1}...)"), true);
+            // 4. Format arguments
+            if (formatArgsProp != null)
+                EditorGUILayout.PropertyField(formatArgsProp, new GUIContent("Format Args ({0}, {1}...)"), true);
 
-            // 5. Live Preview
-            if (!string.IsNullOrWhiteSpace(currentId))
+            // 5. Preview of the English text
+            if (known)
             {
-                string previewBase = previews.TryGetValue(currentId, out var p) ? p : $"[{currentId}]";
-                string resolvedPreview = previewBase;
-
-                if (formatArgsProp.isArray && formatArgsProp.arraySize > 0)
+                string resolvedPreview = previews[currentId];
+                if (formatArgsProp != null && formatArgsProp.isArray && formatArgsProp.arraySize > 0)
                 {
                     var args = new object[formatArgsProp.arraySize];
                     for (int i = 0; i < formatArgsProp.arraySize; i++)
-                    {
                         args[i] = formatArgsProp.GetArrayElementAtIndex(i).stringValue;
-                    }
-                    try
-                    {
-                        resolvedPreview = string.Format(previewBase, args);
-                    }
-                    catch
-                    {
-                        resolvedPreview = previewBase + " (invalid format args)";
-                    }
+                    if (!LocalizationText.TryFormat(resolvedPreview, args, out resolvedPreview))
+                        resolvedPreview += " (invalid format args)";
                 }
 
                 EditorGUILayout.Space(2);
                 EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-                EditorGUILayout.LabelField("Live Preview:", EditorStyles.miniBoldLabel);
+                EditorGUILayout.LabelField("Preview:", EditorStyles.miniBoldLabel);
                 EditorGUILayout.SelectableLabel(resolvedPreview, EditorStyles.wordWrappedLabel, GUILayout.MinHeight(24));
                 EditorGUILayout.EndVertical();
 
-                // Apply in Edit Mode button
-                if (!Application.isPlaying && targets.Length == 1)
+                if (!Application.isPlaying && targets.Length == 1 &&
+                    GUILayout.Button("Write English text into the label (Edit Mode)", EditorStyles.miniButton))
                 {
-                    if (GUILayout.Button("Preview in Scene View (Edit Mode)", EditorStyles.miniButton))
+                    var component = (LocalizedText)target;
+                    var tmp = component.GetComponent<TMP_Text>();
+                    var legacy = component.GetComponent<Text>();
+                    if (tmp != null)
                     {
-                        var comp = (LocalizedText)target;
-                        var tmp = comp.GetComponent<TMP_Text>();
-                        var text = comp.GetComponent<Text>();
-                        if (tmp != null)
-                        {
-                            Undo.RecordObject(tmp, "Preview Localized Text");
-                            tmp.text = resolvedPreview;
-                            EditorUtility.SetDirty(tmp);
-                        }
-                        else if (text != null)
-                        {
-                            Undo.RecordObject(text, "Preview Localized Text");
-                            text.text = resolvedPreview;
-                            EditorUtility.SetDirty(text);
-                        }
+                        Undo.RecordObject(tmp, "Preview Localized Text");
+                        tmp.text = resolvedPreview;
+                        EditorUtility.SetDirty(tmp);
+                    }
+                    else if (legacy != null)
+                    {
+                        Undo.RecordObject(legacy, "Preview Localized Text");
+                        legacy.text = resolvedPreview;
+                        EditorUtility.SetDirty(legacy);
                     }
                 }
             }
 
             serializedObject.ApplyModifiedProperties();
+        }
+
+        private static string OneLine(string text)
+        {
+            text = text.Replace('\n', ' ');
+            return text.Length > 60 ? text.Substring(0, 60) + "..." : text;
         }
     }
 }

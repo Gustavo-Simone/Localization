@@ -364,7 +364,7 @@ public class LocalizationManager : MonoBehaviour
 
         // Parse the whole file into records, respecting quoted fields that span
         // multiple lines (dialogue text often contains line breaks).
-        List<string[]> records = ParseCSV(localizationCSV.text);
+        List<string[]> records = LocalizationCsv.Parse(localizationCSV.text);
         if (records.Count < 2)
         {
             Debug.LogError("CSV file is empty or invalid!");
@@ -406,17 +406,10 @@ public class LocalizationManager : MonoBehaviour
 
                 if (colIndex < columns.Length)
                 {
-                    string translation = columns[colIndex];
-                    if (string.IsNullOrWhiteSpace(translation)) continue;
-                    // Remove spreadsheet formula if present
-                    if (translation.Contains("GOOGLETRANSLATE"))
-                    {
-                        entry.Translations[lang] = entry.Base; // Fallback to base
-                    }
-                    else
-                    {
-                        entry.Translations[lang] = translation;
-                    }
+                    // Blank, still-loading and error cells, and translations that lost a format
+                    // placeholder, are left out: lookups then fall back to English.
+                    string translation = LocalizationText.Sanitize(entry.Base, columns[colIndex]);
+                    if (translation != null) entry.Translations[lang] = translation;
                 }
             }
 
@@ -459,63 +452,7 @@ public class LocalizationManager : MonoBehaviour
         Debug.Log($"=== END DEBUG ===");
     }
 
-    // Parses an entire CSV document into records, correctly handling quoted
-    // fields that contain commas and/or newlines.
-    private List<string[]> ParseCSV(string text)
-    {
-        text = text.Replace("\r\n", "\n").Replace("\r", "\n");
-
-        List<string[]> records = new List<string[]>();
-        List<string> currentRecord = new List<string>();
-        string currentField = "";
-        bool inQuotes = false;
-
-        for (int i = 0; i < text.Length; i++)
-        {
-            char c = text[i];
-
-            if (c == '"')
-            {
-                if (inQuotes && i + 1 < text.Length && text[i + 1] == '"')
-                {
-                    currentField += '"';
-                    i++;
-                }
-                else
-                {
-                    inQuotes = !inQuotes;
-                }
-            }
-            else if (c == ',' && !inQuotes)
-            {
-                currentRecord.Add(currentField.Trim());
-                currentField = "";
-            }
-            else if (c == '\n' && !inQuotes)
-            {
-                currentRecord.Add(currentField.Trim());
-                currentField = "";
-
-                if (!(currentRecord.Count == 1 && currentRecord[0].Length == 0))
-                    records.Add(currentRecord.ToArray());
-
-                currentRecord = new List<string>();
-            }
-            else
-            {
-                currentField += c;
-            }
-        }
-
-        if (currentField.Length > 0 || currentRecord.Count > 0)
-        {
-            currentRecord.Add(currentField.Trim());
-            if (!(currentRecord.Count == 1 && currentRecord[0].Length == 0))
-                records.Add(currentRecord.ToArray());
-        }
-
-        return records;
-    }
+    private List<string[]> ParseCSV(string text) => LocalizationCsv.Parse(text);
 
     // Main method to get localized text
     public string GetLocalizedText(string id, params object[] args)
@@ -536,30 +473,28 @@ public class LocalizationManager : MonoBehaviour
             return $"[{id}]";
         }
 
-        // Use the selected language -> English -> base text fallback chain. Format arguments
-        // also apply to the fallback text, and blank CSV cells count as missing.
+        // Selected language -> English -> base text. Blank cells count as missing.
+        string english = English(entry, id);
         if (!entry.Translations.TryGetValue(language, out string translation) ||
             string.IsNullOrWhiteSpace(translation))
         {
-            if (!entry.Translations.TryGetValue(GameLanguage.EN, out translation) ||
-                string.IsNullOrWhiteSpace(translation))
-            {
-                translation = entry.Base ?? $"[{id}]";
-            }
+            translation = english;
         }
 
-        if (args != null && args.Length > 0)
-        {
-            try
-            {
-                return string.Format(translation, args);
-            }
-            catch (FormatException)
-            {
-                Debug.LogWarning($"Format error in translation for ID: {id}");
-            }
-        }
+        if (args == null || args.Length == 0) return translation;
+        if (LocalizationText.TryFormat(translation, args, out string formatted)) return formatted;
+        // A translation with a broken placeholder must not reach the player: format the English text.
+        if (!ReferenceEquals(translation, english) && LocalizationText.TryFormat(english, args, out formatted))
+            return formatted;
+        Debug.LogWarning($"Format error in translation for ID: {id}");
         return translation;
+    }
+
+    private static string English(LocalizationEntry entry, string id)
+    {
+        if (entry.Translations.TryGetValue(GameLanguage.EN, out string english) && !string.IsNullOrWhiteSpace(english))
+            return english;
+        return entry.Base ?? $"[{id}]";
     }
 
     // Change current language
@@ -621,6 +556,31 @@ public class LocalizationManager : MonoBehaviour
                !string.IsNullOrEmpty(localizationData[id].Translations[language]);
     }
 
+    /// <summary>True when the loaded table has a row for this ID.</summary>
+    public bool HasKey(string id)
+    {
+        return !string.IsNullOrEmpty(id) && localizationData.ContainsKey(id);
+    }
+
+    /// <summary>IDs of every row in the loaded table.</summary>
+    public IReadOnlyCollection<string> Keys => localizationData.Keys;
+
+    /// <summary>
+    /// Text for the current language without logging or an "[id]" placeholder: false when no
+    /// initialized manager exists or the table has no row for the ID. It never searches the scene,
+    /// so it is safe to call every frame. <see cref="Loc"/> is built on it.
+    /// </summary>
+    public static bool TryGet(string id, out string text)
+    {
+        text = null;
+        LocalizationManager manager = _instance;
+        if (!IsInitialized || manager == null || string.IsNullOrEmpty(id) ||
+            !manager.localizationData.TryGetValue(id, out LocalizationEntry entry)) return false;
+        if (!entry.Translations.TryGetValue(manager.currentLanguage, out text) || string.IsNullOrWhiteSpace(text))
+            text = English(entry, id);
+        return true;
+    }
+
     // Get all entries in a category
     public List<LocalizationEntry> GetEntriesByCategory(string category)
     {
@@ -629,7 +589,7 @@ public class LocalizationManager : MonoBehaviour
             .ToList();
     }
 
-    public void ChangeFromText(TextMeshProUGUI text, TMP_FontAsset fontBaseRef)
+    public void ChangeFromText(TMP_Text text, TMP_FontAsset fontBaseRef)
     {
         if (text == null) return;
         TMP_FontAsset nextFont = fontBaseRef;

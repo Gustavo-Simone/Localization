@@ -1,6 +1,6 @@
 {
   "name": "Localization.Editor",
-  "rootNamespace": "Localization.Editor",
+  "rootNamespace": "LocalizationSystem.Editor",
   "references": [
     "Localization",
     "Unity.TextMeshPro",

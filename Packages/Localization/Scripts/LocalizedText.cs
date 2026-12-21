@@ -14,6 +14,7 @@ public class LocalizedText : MonoBehaviour
     private Text textComponent;
     private LocalizationManager boundManager;
     private Coroutine bindingRoutine;
+    private bool warnedMissingKey;
 
     public string LocalizationID => localizationID;
     public string[] FormatArgs => formatArgs;
@@ -84,6 +85,19 @@ public class LocalizedText : MonoBehaviour
         if (!LocalizationManager.IsInitialized || LocalizationManager.Instance == null ||
             string.IsNullOrEmpty(localizationID)) return;
         CacheTextComponents();
+
+        // A key the table does not have yet keeps the text authored in the scene or prefab,
+        // so a new label reads correctly in English until its row is added to the sheet.
+        if (!LocalizationManager.Instance.HasKey(localizationID))
+        {
+            if (!warnedMissingKey)
+            {
+                warnedMissingKey = true;
+                Debug.LogWarning($"LocalizedText on '{gameObject.name}': ID '{localizationID}' is not in the localization table. Keeping the authored text.", this);
+            }
+            GetComponent<LocalizationTextFontController>()?.CheckAndChangeFont();
+            return;
+        }
 
         string localizedText = formatArgs != null && formatArgs.Length > 0
             ? LocalizationManager.Get(localizationID, formatArgs)
