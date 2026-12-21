@@ -9,6 +9,15 @@ A lightweight, data-driven localization architecture for Unity engineered with *
 
 Version **1.2.0**. See the [changelog](Packages/Localization/CHANGELOG.md).
 
+<p align="center">
+  <img src="Docs/Images/demo-gameplay.gif" alt="Live runtime language switching across 47 languages" width="760">
+  <br/><em>Live runtime language switching and 47-language dropdown in Unity 6.</em>
+</p>
+
+| Runtime Demo Scene | 47-Language Selector Dropdown |
+| :---: | :---: |
+| ![Demo Scene](Docs/Images/demo-scene.png) | ![Language Dropdown](Docs/Images/demo-dropdown.png) |
+
 ---
 
 ## 🛠 What It Does & How It Works
